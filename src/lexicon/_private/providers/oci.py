@@ -62,7 +62,7 @@ class Provider(BaseProvider):
 
     @staticmethod
     def get_nameservers() -> list[str]:
-        return ["dns.oraclecloud.net"]
+        return ["oraclecloud.net"]
 
     @staticmethod
     def configure_parser(parser: ArgumentParser) -> None:
