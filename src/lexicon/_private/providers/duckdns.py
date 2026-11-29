@@ -48,7 +48,7 @@ class Provider(BaseProvider):
 
     @staticmethod
     def get_nameservers() -> list[str]:
-        return ["ca-central-1.compute.amazonaws.com"]
+        return ["amazonaws.com"]
 
     @staticmethod
     def configure_parser(parser: ArgumentParser) -> None:

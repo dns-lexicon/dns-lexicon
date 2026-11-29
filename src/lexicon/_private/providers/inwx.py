@@ -25,16 +25,16 @@ class Provider(BaseProvider):
     @staticmethod
     def get_nameservers() -> list[str]:
         return [
-            "ns.inwx.de",
-            "ns2.inwx.de",
-            "ns3.inwx.eu",
-            "ns4.inwx.com",
-            "ns5.inwx.net",
-            "ns.domrobot.com",
-            "ns.domrobot.net",
-            "ns.domrobot.org",
-            "ns.domrobot.info",
-            "ns.domrobot.biz",
+            "inwx.de",
+            "inwx.de",
+            "inwx.eu",
+            "inwx.com",
+            "inwx.net",
+            "domrobot.com",
+            "domrobot.net",
+            "domrobot.org",
+            "domrobot.info",
+            "domrobot.biz",
         ]
 
     @staticmethod
