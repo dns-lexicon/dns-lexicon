@@ -166,6 +166,22 @@ class Provider:
                 action.dest = f"auto_{provider_name}_{action.dest}"
                 parser._add_action(action)
 
+    # The client and parser call these on the provider class itself, before
+    # any instance exists for __getattr__ to delegate from: use the defaults.
+    @classmethod
+    def filter_required_extras(
+        cls, extras: list[str], config: ConfigResolver
+    ) -> list[str]:
+        return BaseProvider.filter_required_extras(extras, config)
+
+    @classmethod
+    def missing_extras_warning(cls, provider_name: str, missing: list[str]) -> str:
+        return BaseProvider.missing_extras_warning(provider_name, missing)
+
+    @classmethod
+    def missing_extras_error(cls, provider_name: str, missing: list[str]) -> str:
+        return BaseProvider.missing_extras_error(provider_name, missing)
+
     def __init__(self, config: ConfigResolver | dict[str, Any]):
         if not isinstance(config, helper_config.ConfigResolver):
             # If config is a plain dict, we are in a legacy situation.

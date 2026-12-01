@@ -279,3 +279,18 @@ def test_client_init_does_not_raise_when_extras_installed(monkeypatch, extras_pr
 
 
 # TODO: add tests for Provider loading?
+
+
+def test_client_init_with_auto_provider():
+    # auto.Provider doesn't inherit from interfaces.Provider (it delegates to
+    # the provider it resolves), but the client calls the extras classmethods
+    # on it like on any other provider before instantiating it.
+    options = {
+        "provider_name": "auto",
+        "action": "list",
+        "domain": "example.com",
+        "type": "TXT",
+    }
+    client = lexicon.client.Client(ConfigResolver().with_dict(options))
+
+    assert client.provider_name == "auto"
