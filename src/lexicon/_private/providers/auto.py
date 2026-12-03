@@ -15,6 +15,7 @@ import tldextract
 from lexicon import config as helper_config
 from lexicon._private import providers
 from lexicon._private.discovery import load_provider_module
+from lexicon.client import _check_provider_extras
 from lexicon.config import ConfigResolver
 from lexicon.exceptions import AuthenticationError
 from lexicon.interfaces import Provider as BaseProvider
@@ -166,6 +167,22 @@ class Provider:
                 action.dest = f"auto_{provider_name}_{action.dest}"
                 parser._add_action(action)
 
+    # The client and parser call these on the provider class itself, before
+    # any instance exists for __getattr__ to delegate from: use the defaults.
+    @classmethod
+    def filter_required_extras(
+        cls, extras: list[str], config: ConfigResolver
+    ) -> list[str]:
+        return BaseProvider.filter_required_extras(extras, config)
+
+    @classmethod
+    def missing_extras_warning(cls, provider_name: str, missing: list[str]) -> str:
+        return BaseProvider.missing_extras_warning(provider_name, missing)
+
+    @classmethod
+    def missing_extras_error(cls, provider_name: str, missing: list[str]) -> str:
+        return BaseProvider.missing_extras_error(provider_name, missing)
+
     def __init__(self, config: ConfigResolver | dict[str, Any]):
         if not isinstance(config, helper_config.ConfigResolver):
             # If config is a plain dict, we are in a legacy situation.
@@ -235,6 +252,10 @@ class Provider:
                     elif not key.startswith("auto_"):
                         new_dict[key] = value
                 new_config.with_dict(new_dict)
+
+        # The client checked the extras of "auto", which has none: check the
+        # resolved provider's now that its name and config are known.
+        _check_provider_extras(provider_name, provider_module.Provider, new_config)
 
         proxy_provider = provider_module.Provider(new_config)
         proxy_provider.authenticate()

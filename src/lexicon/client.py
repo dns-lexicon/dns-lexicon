@@ -249,14 +249,22 @@ with Client(config) as operations:
 
         provider_class: type[Provider] = _load_provider_module(provider_name).Provider
 
-        required = provider_class.filter_required_extras(
-            _list_extras(provider_name), self.config
+        _check_provider_extras(provider_name, provider_class, self.config)
+
+
+def _check_provider_extras(
+    provider_name: str,
+    provider_class: type[Provider],
+    config: helper_config.ConfigResolver,
+) -> None:
+    required = provider_class.filter_required_extras(
+        _list_extras(provider_name), config
+    )
+    missing = [pkg for pkg in required if not _is_installed(pkg)]
+    if missing:
+        raise ProviderNotAvailableError(
+            provider_class.missing_extras_error(provider_name, missing)
         )
-        missing = [pkg for pkg in required if not _is_installed(pkg)]
-        if missing:
-            raise ProviderNotAvailableError(
-                provider_class.missing_extras_error(provider_name, missing)
-            )
 
 
 def _resolve_tldextract_cache_path() -> str:
