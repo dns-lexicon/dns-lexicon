@@ -15,6 +15,7 @@ import tldextract
 from lexicon import config as helper_config
 from lexicon._private import providers
 from lexicon._private.discovery import load_provider_module
+from lexicon.client import _check_provider_extras
 from lexicon.config import ConfigResolver
 from lexicon.exceptions import AuthenticationError
 from lexicon.interfaces import Provider as BaseProvider
@@ -251,6 +252,10 @@ class Provider:
                     elif not key.startswith("auto_"):
                         new_dict[key] = value
                 new_config.with_dict(new_dict)
+
+        # The client checked the extras of "auto", which has none: check the
+        # resolved provider's now that its name and config are known.
+        _check_provider_extras(provider_name, provider_module.Provider, new_config)
 
         proxy_provider = provider_module.Provider(new_config)
         proxy_provider.authenticate()

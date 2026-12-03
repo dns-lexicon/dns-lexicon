@@ -294,3 +294,25 @@ def test_client_init_with_auto_provider():
     client = lexicon.client.Client(ConfigResolver().with_dict(options))
 
     assert client.provider_name == "auto"
+
+
+def test_auto_provider_checks_resolved_provider_extras(monkeypatch):
+    # The client only checks the extras of "auto", which has none; auto must
+    # check those of the provider it resolves, here gransy without zeep.
+    from lexicon import client as client_module
+    from lexicon._private.providers import auto
+    from lexicon.exceptions import ProviderNotAvailableError
+
+    monkeypatch.setattr(client_module, "_is_installed", lambda pkg: pkg != "zeep")
+    options = {
+        "provider_name": "auto",
+        "action": "list",
+        "domain": "example.com",
+        "type": "TXT",
+        "auto": {"mapping_override": "example.com:gransy"},
+    }
+    provider = auto.Provider(ConfigResolver().with_dict(options))
+
+    with pytest.raises(ProviderNotAvailableError) as exc_info:
+        provider.authenticate()
+    assert "--auth-token" in str(exc_info.value)
