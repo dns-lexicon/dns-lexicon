@@ -76,13 +76,13 @@ def _fake_provider_patches() -> Iterator[None]:
     def return_iter(path):
         return [*original_iter(path), *((None, name, None) for name in _FAKE_PROVIDERS)]
 
-    def return_import(module_name):
+    def return_import(module_name, package=None):
         for name, cls in _FAKE_PROVIDERS.items():
             if module_name == f"lexicon._private.providers.{name}":
                 module = ModuleType(module_name)
                 module.Provider = cls
                 return module
-        return original_import(module_name)
+        return original_import(module_name, package)
 
     with (
         mock.patch(

@@ -279,3 +279,40 @@ def test_client_init_does_not_raise_when_extras_installed(monkeypatch, extras_pr
 
 
 # TODO: add tests for Provider loading?
+
+
+def test_client_init_with_auto_provider():
+    # auto.Provider doesn't inherit from interfaces.Provider (it delegates to
+    # the provider it resolves), but the client calls the extras classmethods
+    # on it like on any other provider before instantiating it.
+    options = {
+        "provider_name": "auto",
+        "action": "list",
+        "domain": "example.com",
+        "type": "TXT",
+    }
+    client = lexicon.client.Client(ConfigResolver().with_dict(options))
+
+    assert client.provider_name == "auto"
+
+
+def test_auto_provider_checks_resolved_provider_extras(monkeypatch):
+    # The client only checks the extras of "auto", which has none; auto must
+    # check those of the provider it resolves, here gransy without zeep.
+    from lexicon import client as client_module
+    from lexicon._private.providers import auto
+    from lexicon.exceptions import ProviderNotAvailableError
+
+    monkeypatch.setattr(client_module, "_is_installed", lambda pkg: pkg != "zeep")
+    options = {
+        "provider_name": "auto",
+        "action": "list",
+        "domain": "example.com",
+        "type": "TXT",
+        "auto": {"mapping_override": "example.com:gransy"},
+    }
+    provider = auto.Provider(ConfigResolver().with_dict(options))
+
+    with pytest.raises(ProviderNotAvailableError) as exc_info:
+        provider.authenticate()
+    assert "--auth-token" in str(exc_info.value)
