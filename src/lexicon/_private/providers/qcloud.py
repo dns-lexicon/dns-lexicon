@@ -21,7 +21,7 @@ class Provider(BaseProvider):
 
     @staticmethod
     def get_nameservers() -> list[str]:
-        return ["dnspod.tencentcloudapi.com"]
+        return ["tencentcloudapi.com"]
 
     @staticmethod
     def configure_parser(parser: ArgumentParser) -> None:
