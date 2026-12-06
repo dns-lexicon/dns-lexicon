@@ -32,7 +32,7 @@ class Provider(BaseProvider):
     """Provider for Azure DNS"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return [
             "azure-dns.com",
             "azure-dns.net",

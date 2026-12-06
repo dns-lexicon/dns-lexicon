@@ -19,7 +19,7 @@ class Provider(BaseProvider):
     """Provider class for Dynu.com"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["dynu.com"]
 
     @staticmethod

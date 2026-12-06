@@ -15,7 +15,7 @@ class Provider(BaseProvider):
     """Provider class for Njalla"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["njalla.no", "njalla.in", "njalla.fo"]
 
     @staticmethod

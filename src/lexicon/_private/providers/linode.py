@@ -16,7 +16,7 @@ class Provider(BaseProvider):
     """Provider class for Linode"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["linode.com"]
 
     @staticmethod

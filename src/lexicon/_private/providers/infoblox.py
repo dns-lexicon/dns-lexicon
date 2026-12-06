@@ -51,7 +51,7 @@ class Provider(BaseProvider):
     """Provider class for Infoblox"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return _NAMESERVER_DOMAINS
 
     @staticmethod

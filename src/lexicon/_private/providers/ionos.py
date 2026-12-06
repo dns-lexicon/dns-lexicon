@@ -8,7 +8,7 @@ _ZONES_API = "https://api.hosting.ionos.com/dns/v1/zones"
 
 class Provider(BaseProvider):
     @staticmethod
-    def get_nameservers():
+    def get_ns_domains():
         return ["ui-dns.com", "ui-dns.org", "ui-dns.de", "ui-dns.biz"]
 
     @staticmethod

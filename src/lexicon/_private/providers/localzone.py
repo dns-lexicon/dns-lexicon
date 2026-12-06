@@ -41,7 +41,7 @@ class Provider(BaseProvider):
     """Provider class for a localzone"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return []
 
     @staticmethod

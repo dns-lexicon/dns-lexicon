@@ -18,7 +18,7 @@ class Provider(BaseProvider):
     """Provider class for Softlayer"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["softlayer.com"]
 
     @staticmethod

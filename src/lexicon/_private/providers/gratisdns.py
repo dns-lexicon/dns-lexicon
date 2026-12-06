@@ -18,7 +18,7 @@ class Provider(BaseProvider):
     # XXX: Identifiers change on updates
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["gratisdns.dk"]
 
     @staticmethod

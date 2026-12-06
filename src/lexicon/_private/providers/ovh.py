@@ -40,7 +40,7 @@ class Provider(BaseProvider):
     """Provider class for OVH"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["ovh.net", "anycast.me"]
 
     @staticmethod

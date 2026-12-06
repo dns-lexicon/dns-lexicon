@@ -15,7 +15,7 @@ class Provider(BaseProvider):
     """Provider class for Digital Ocean"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["digitalocean.com"]
 
     @staticmethod

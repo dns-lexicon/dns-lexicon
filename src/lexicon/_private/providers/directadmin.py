@@ -19,7 +19,7 @@ class Provider(BaseProvider):
     """Provider class for DirectAdmin"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         # DirectAdmin is not tied to a specific domain, so there is nothing to specify here
         return []
 

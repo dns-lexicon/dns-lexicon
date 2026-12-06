@@ -30,7 +30,7 @@ class Provider(BaseProvider):
     """Provider class for internetbs"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["topdns.com"]
 
     @staticmethod

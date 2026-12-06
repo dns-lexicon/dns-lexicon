@@ -16,7 +16,7 @@ class Provider(BaseProvider):
     """Provider class for Netcup"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["netcup.net"]
 
     @staticmethod
