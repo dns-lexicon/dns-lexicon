@@ -16,7 +16,7 @@ class Provider(BaseProvider):
     """Provider SafeDNS implementation of Lexicon Provider interface."""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["ukfast.net"]
 
     @staticmethod

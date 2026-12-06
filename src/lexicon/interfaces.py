@@ -153,9 +153,11 @@ class Provider(ABC):
 
     @staticmethod
     @abstractmethod
-    def get_nameservers() -> list[str] | list[Pattern]:
+    def get_ns_domains() -> list[str] | list[Pattern]:
         """
-        Return the list of nameservers for this DNS provider
+        Return the domains of the nameservers used by this DNS provider
+        (e.g. `cloudflare.com` for `ns1.cloudflare.com`, not the nameserver FQDNs).
+        Items can be strings or compiled regex matched against these domains.
         """
 
     @staticmethod

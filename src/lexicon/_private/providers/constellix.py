@@ -36,7 +36,7 @@ class Provider(BaseProvider):
     """Provider clss for Constellix"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["constellix.com"]
 
     @staticmethod

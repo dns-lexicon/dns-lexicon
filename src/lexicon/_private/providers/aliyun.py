@@ -23,7 +23,7 @@ class Provider(BaseProvider):
     """Provider class for Aliyun"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["hichina.com"]
 
     @staticmethod

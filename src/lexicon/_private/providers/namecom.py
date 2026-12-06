@@ -37,7 +37,7 @@ class NamecomProvider(BaseProvider):
     """Provider implementation for Name.com."""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["name.com"]
 
     @staticmethod

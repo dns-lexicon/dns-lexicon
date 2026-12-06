@@ -24,7 +24,7 @@ class Provider(BaseProvider):
     """Provider class for Misaka.IO"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return [
             # gTLDs
             "m1ns.com",

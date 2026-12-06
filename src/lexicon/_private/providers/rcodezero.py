@@ -17,7 +17,7 @@ class Provider(BaseProvider):
     """Provider class for RcodeZero"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["rcode0.net"]
 
     @staticmethod

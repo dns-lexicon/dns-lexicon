@@ -31,7 +31,7 @@ class Provider(BaseProvider):
         self._hetzner_impl = self._decide_provider()
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["hetzner.com"]
 
     @staticmethod
@@ -87,7 +87,7 @@ class Provider(BaseProvider):
 
 class HetznerDns(BaseProvider):
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["hetzner.com"]
 
     @staticmethod
@@ -268,7 +268,7 @@ class HetznerCloud(BaseProvider):
     API_ENDPOINT = "https://api.hetzner.cloud/v1/zones"
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return [
             "hetzner.com",
             "hetzner.de",

@@ -93,7 +93,7 @@ methods defined by the interface:
   - ``list_records``
   - ``update_record``
   - ``delete_record``
-  - ``get_nameservers`` (static method)
+  - ``get_ns_domains`` (static method)
   - ``configure_parser`` (static method)
 
 Additionally you should implement the following optional method if you plan to do
@@ -104,10 +104,10 @@ HTTP requests to the provider API:
 You should review the "Provider conventions" section of the `technical workbook`_ to ensure
 that ``_authenticate`` and ``*_record(s)`` methods follow the proper behavior and API contracts.
 
-The static method ``get_nameservers`` returns the list of FQDNs of the nameservers used by
-the DNS provider. For instance, Google Cloud DNS uses nameservers that have the FQDN pattern
-``ns-cloud-cX-googledomains.com``, so ``get_nameservers`` will return ``['googledomains.com']``
-in this case.
+The static method ``get_ns_domains`` returns the list of domains (not the FQDNs) of the nameservers used by
+the DNS provider. For instance, Google Cloud DNS uses nameservers with FQDNs like
+``ns-cloud-c1.googledomains.com``, so ``get_ns_domains`` will return ``['googledomains.com']``
+in this case. Items can also be compiled regular expressions, matched against the nameserver domains.
 
 The static method ``configure_parser`` is called to add the provider specific commandline arguments.
 For instance, if you define two cli arguments: ``--auth-username`` and ``--auth-token``, those

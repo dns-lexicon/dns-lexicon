@@ -50,7 +50,7 @@ class Provider(BaseProvider):
     VALID_TYPES: ClassVar[list[str] | None] = None
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return []
 
     @staticmethod

@@ -18,7 +18,7 @@ class Provider(BaseProvider):
     """Provider class for Hover"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["hover.com"]
 
     @staticmethod

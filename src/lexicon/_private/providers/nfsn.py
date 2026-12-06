@@ -22,7 +22,7 @@ class Provider(BaseProvider):
     """Provider class for nfsn"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["nearlyfreespeech.net"]
 
     @staticmethod

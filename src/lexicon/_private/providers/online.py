@@ -22,7 +22,7 @@ class Provider(BaseProvider):
     """Provider class for Online.net"""
 
     @staticmethod
-    def get_nameservers() -> list[str]:
+    def get_ns_domains() -> list[str]:
         return ["online.net"]
 
     @staticmethod

@@ -81,7 +81,7 @@ def _relevant_provider_for_domain(domain: str) -> tuple[str, ModuleType]:
 
     for provider_name, provider_module in AVAILABLE_PROVIDERS.items():
         provider_class: type[BaseProvider] = provider_module.Provider
-        ns_domains = provider_class.get_nameservers()
+        ns_domains = provider_class.get_ns_domains()
 
         # Test plain domain string comparison
         if {

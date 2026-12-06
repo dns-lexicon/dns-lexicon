@@ -67,7 +67,7 @@ class Provider(BaseProvider):
     """Provide AWS Route 53 implementation of Lexicon Provider interface."""
 
     @staticmethod
-    def get_nameservers() -> list[re.Pattern]:
+    def get_ns_domains() -> list[re.Pattern]:
         return [re.compile(r"^awsdns-\d+\.\w+$")]
 
     @staticmethod

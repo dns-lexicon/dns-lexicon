@@ -108,7 +108,7 @@ def mock_provider() -> Iterator[None]:
         """
 
         @staticmethod
-        def get_nameservers() -> list[str] | list[Pattern]:
+        def get_ns_domains() -> list[str] | list[Pattern]:
             return cast(list[str], [])
 
         @staticmethod
@@ -174,7 +174,7 @@ def extras_provider(monkeypatch) -> Iterator[None]:
 
     class Provider(BaseProvider):
         @staticmethod
-        def get_nameservers() -> list[str] | list[Pattern]:
+        def get_ns_domains() -> list[str] | list[Pattern]:
             return cast(list[str], [])
 
         @staticmethod
