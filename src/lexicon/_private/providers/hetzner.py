@@ -32,7 +32,7 @@ class Provider(BaseProvider):
 
     @staticmethod
     def get_nameservers() -> list[str]:
-        return ["ns.hetzner.com"]
+        return ["hetzner.com"]
 
     @staticmethod
     def configure_parser(parser: ArgumentParser) -> None:
@@ -88,7 +88,7 @@ class Provider(BaseProvider):
 class HetznerDns(BaseProvider):
     @staticmethod
     def get_nameservers() -> list[str]:
-        return ["ns.hetzner.com"]
+        return ["hetzner.com"]
 
     @staticmethod
     def configure_parser(parser: ArgumentParser) -> None:
@@ -270,9 +270,8 @@ class HetznerCloud(BaseProvider):
     @staticmethod
     def get_nameservers() -> list[str]:
         return [
-            "hydrogen.ns.hetzner.com",
-            "oxygen.ns.hetzner.com",
-            "helium.ns.hetzner.de",
+            "hetzner.com",
+            "hetzner.de",
         ]
 
     @staticmethod

@@ -42,7 +42,7 @@ class _Response:
 class Provider(BaseProvider):
     @staticmethod
     def get_nameservers() -> list[str]:
-        return ["ns.joker.com"]
+        return ["joker.com"]
 
     @staticmethod
     def configure_parser(parser: ArgumentParser) -> None:

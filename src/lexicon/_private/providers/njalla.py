@@ -16,7 +16,7 @@ class Provider(BaseProvider):
 
     @staticmethod
     def get_nameservers() -> list[str]:
-        return ["1-you.njalla.no", "2-can.njalla.in", "3-get.njalla.fo"]
+        return ["njalla.no", "njalla.in", "njalla.fo"]
 
     @staticmethod
     def configure_parser(parser: ArgumentParser) -> None:
