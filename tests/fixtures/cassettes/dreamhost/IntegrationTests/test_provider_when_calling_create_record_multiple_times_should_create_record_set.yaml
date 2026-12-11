@@ -1,71 +1,282 @@
 interactions:
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-list_records&format=json
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
-    body: {string: !!python/unicode '{"result":"success","data":[{"type":"A","record":"lexicon-example.com"}]}'}
+    body:
+      string: '{"data": [{"name": "@", "domain": "lexicon-example.com", "type": "A",
+        "value": "192.0.2.1", "fields": {"ip": "192.0.2.1"}, "isProtected": false,
+        "managedBy": null}, {"name": "www", "domain": "www.lexicon-example.com", "type":
+        "A", "value": "192.0.2.1", "fields": {"ip": "192.0.2.1"}, "isProtected": false,
+        "managedBy": null}, {"name": "@", "domain": "lexicon-example.com", "type":
+        "NS", "value": "ns1.dreamhost.com", "fields": {"content": "ns1.dreamhost.com"},
+        "isProtected": false, "managedBy": null}]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:55:34 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      Content-Length:
+      - '503'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 11 Dec 2026 20:36:42 GMT
+      Server:
+      - BaseHTTP/0.6 Python/3.13.18
+    status:
+      code: 200
+      message: OK
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-add_record&format=json&record=_acme-challenge.createrecordset.lexicon-example.com&value=challengetoken1&type=TXT
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=_acme-challenge.createrecordset
   response:
-    body: {string: !!python/unicode '{"result":"success","data":"record_added"}'}
+    body:
+      string: '{"data": []}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:55:39 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      Content-Length:
+      - '12'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 11 Dec 2026 20:36:42 GMT
+      Server:
+      - BaseHTTP/0.6 Python/3.13.18
+    status:
+      code: 200
+      message: OK
 - request:
-    body: !!python/unicode '{}'
+    body: '{"records": [{"name": "_acme-challenge.createrecordset", "type": "TXT",
+      "fields": {"content": "challengetoken1"}}]}'
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
-    method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-add_record&format=json&record=_acme-challenge.createrecordset.lexicon-example.com&value=challengetoken2&type=TXT
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '115'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
-    body: {string: !!python/unicode '{"result":"success","data":"record_added"}'}
+    body:
+      string: '{"status": "scheduled", "taskId": "928169", "createdAt": "2026-12-11T20:00:00.000Z",
+        "completedAt": null}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:55:43 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      Content-Length:
+      - '105'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 11 Dec 2026 20:36:42 GMT
+      Location:
+      - /v1/tasks/928169
+      Server:
+      - BaseHTTP/0.6 Python/3.13.18
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/tasks/928169
+  response:
+    body:
+      string: '{"status": "scheduled", "taskId": "928169", "createdAt": "2026-12-11T20:00:00.000Z",
+        "completedAt": null}'
+    headers:
+      Content-Length:
+      - '105'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 11 Dec 2026 20:36:42 GMT
+      Server:
+      - BaseHTTP/0.6 Python/3.13.18
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/tasks/928169
+  response:
+    body:
+      string: '{"status": "success", "taskId": "928169", "createdAt": "2026-12-11T20:00:00.000Z",
+        "completedAt": "2026-12-11T20:00:02.000Z"}'
+    headers:
+      Content-Length:
+      - '125'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 11 Dec 2026 20:36:42 GMT
+      Server:
+      - BaseHTTP/0.6 Python/3.13.18
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=_acme-challenge.createrecordset
+  response:
+    body:
+      string: '{"data": [{"name": "_acme-challenge.createrecordset", "domain": "_acme-challenge.createrecordset.lexicon-example.com",
+        "type": "TXT", "value": "challengetoken1", "fields": {"content": "challengetoken1"},
+        "isProtected": false, "managedBy": null}]}'
+    headers:
+      Content-Length:
+      - '246'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 11 Dec 2026 20:36:42 GMT
+      Server:
+      - BaseHTTP/0.6 Python/3.13.18
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"records": [{"name": "_acme-challenge.createrecordset", "type": "TXT",
+      "fields": {"content": "challengetoken2"}}]}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '115'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
+  response:
+    body:
+      string: '{"status": "scheduled", "taskId": "928170", "createdAt": "2026-12-11T20:00:00.000Z",
+        "completedAt": null}'
+    headers:
+      Content-Length:
+      - '105'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 11 Dec 2026 20:36:42 GMT
+      Location:
+      - /v1/tasks/928170
+      Server:
+      - BaseHTTP/0.6 Python/3.13.18
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/tasks/928170
+  response:
+    body:
+      string: '{"status": "scheduled", "taskId": "928170", "createdAt": "2026-12-11T20:00:00.000Z",
+        "completedAt": null}'
+    headers:
+      Content-Length:
+      - '105'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 11 Dec 2026 20:36:42 GMT
+      Server:
+      - BaseHTTP/0.6 Python/3.13.18
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/tasks/928170
+  response:
+    body:
+      string: '{"status": "success", "taskId": "928170", "createdAt": "2026-12-11T20:00:00.000Z",
+        "completedAt": "2026-12-11T20:00:02.000Z"}'
+    headers:
+      Content-Length:
+      - '125'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 11 Dec 2026 20:36:42 GMT
+      Server:
+      - BaseHTTP/0.6 Python/3.13.18
+    status:
+      code: 200
+      message: OK
 version: 1
