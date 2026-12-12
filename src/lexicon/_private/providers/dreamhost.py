@@ -7,6 +7,7 @@ import json
 import logging
 import time
 from argparse import ArgumentParser
+from collections.abc import Callable
 from typing import Any, ClassVar
 
 import requests
@@ -87,7 +88,11 @@ class Provider(BaseProvider):
 
         new_record = self._to_dreamhost_input(rtype, name, content)
         try:
-            self._change("POST", {"records": [new_record]})
+            self._change(
+                "POST",
+                {"records": [new_record]},
+                lambda: self._is_present(new_record),
+            )
         except DreamhostError as error:
             if error.code != "dns_record_already_exists":
                 raise
@@ -145,7 +150,11 @@ class Provider(BaseProvider):
             return self.create_record(rtype, name, content)
 
         new_record = self._to_dreamhost_input(rtype, name, content)
-        self._change("PUT", {"currentRecord": current, "newRecord": new_record})
+        self._change(
+            "PUT",
+            {"currentRecord": current, "newRecord": new_record},
+            lambda: self._is_present(new_record),
+        )
         LOGGER.debug("update_record: %s -> %s", current, new_record)
         return True
 
@@ -184,7 +193,11 @@ class Provider(BaseProvider):
 
     def _delete_dreamhost_record(self, criteria: dict[str, str]) -> None:
         try:
-            self._change("DELETE", {"record": criteria})
+            self._change(
+                "DELETE",
+                {"record": criteria},
+                lambda: self._is_absent(criteria),
+            )
         except DreamhostError as error:
             if error.code != "dns_record_not_found":
                 raise
@@ -308,31 +321,62 @@ class Provider(BaseProvider):
 
     # Helpers
 
-    def _change(self, action: str, data: dict[str, Any]) -> None:
-        """Make a change to the zone, and wait until it is applied."""
-        task = self._request(action, f"/v1/dns/{self.domain}", data=data)
-        self._wait_for_task(task)
+    def _change(
+        self, action: str, data: dict[str, Any], applied: Callable[[], bool]
+    ) -> None:
+        """
+        Make a change to the zone, and wait until it is applied.
 
-    def _wait_for_task(self, task: dict[str, Any]) -> None:
+        The API applies a change asynchronously, and returns a task to follow
+        it. The task can stay scheduled for minutes after the change shows in
+        the zone, so the wait ends as soon as the task succeeds or the change
+        shows, and fails if the task fails.
+        """
+        task = self._request(action, f"/v1/dns/{self.domain}", data=data)
+
         poll_interval_option = self._get_provider_option("poll_interval")
         poll_interval = (
             1.0 if poll_interval_option is None else float(poll_interval_option)
         )
         deadline = time.monotonic() + _TASK_TIMEOUT
-        while task.get("status") == "scheduled":
+        while True:
+            status = task.get("status")
+            if status in _TASK_FAILURES:
+                raise LexiconError(
+                    f"DreamHost task {task.get('taskId')} ended with status {status}"
+                )
+            if status == "success" or applied():
+                return
             if time.monotonic() > deadline:
                 raise LexiconError(
-                    f"DreamHost task {task.get('taskId')} did not complete "
+                    f"DreamHost task {task.get('taskId')} was not applied "
                     f"in {_TASK_TIMEOUT} seconds"
                 )
             time.sleep(poll_interval)
             task = self._get(f"/v1/tasks/{task['taskId']}")
 
-        if task.get("status") in _TASK_FAILURES:
-            raise LexiconError(
-                f"DreamHost task {task.get('taskId')} ended with status "
-                f"{task.get('status')}"
+    def _is_present(self, dreamhost_input: dict[str, Any]) -> bool:
+        """Tell if the zone holds a record matching the given API input."""
+        rtype = dreamhost_input["type"]
+        name = dreamhost_input.get("name")
+        records = self._list_dreamhost_records(
+            rtype, self._from_dreamhost_name(name) if name else None
+        )
+        expected = dreamhost_input["fields"]
+        return any(
+            all(
+                (record.get("fields") or {}).get(key) == value
+                for key, value in expected.items()
             )
+            for record in records
+        )
+
+    def _is_absent(self, criteria: dict[str, str]) -> bool:
+        """Tell if the zone holds no record matching the given criteria."""
+        records = self._list_dreamhost_records(
+            criteria["type"], self._from_dreamhost_name(criteria["name"])
+        )
+        return all(record["value"] != criteria["value"] for record in records)
 
     def _request(
         self,

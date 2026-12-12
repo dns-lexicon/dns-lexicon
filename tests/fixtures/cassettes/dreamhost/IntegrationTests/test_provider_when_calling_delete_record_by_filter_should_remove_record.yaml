@@ -27,7 +27,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
@@ -55,7 +55,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
@@ -89,7 +89,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Location:
       - /v1/tasks/928162
       Server:
@@ -109,47 +109,19 @@ interactions:
       User-Agent:
       - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/v1/tasks/928162
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=delete.testfilt
   response:
     body:
-      string: '{"status": "scheduled", "taskId": "928162", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": null}'
+      string: '{"data": [{"name": "delete.testfilt", "domain": "delete.testfilt.lexicon-example.com",
+        "type": "TXT", "value": "challengetoken", "fields": {"content": "challengetoken"},
+        "isProtected": false, "managedBy": null}]}'
     headers:
       Content-Length:
-      - '105'
+      - '212'
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
-    status:
-      code: 200
-      message: OK
-- request:
-    body: null
-    headers:
-      Accept:
-      - application/json
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      User-Agent:
-      - python-requests/2.34.2
-    method: GET
-    uri: https://api.dreamhost.com/v1/tasks/928162
-  response:
-    body:
-      string: '{"status": "success", "taskId": "928162", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": "2026-12-11T20:00:02.000Z"}'
-    headers:
-      Content-Length:
-      - '125'
-      Content-Type:
-      - application/json
-      Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
@@ -179,7 +151,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
@@ -212,7 +184,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Location:
       - /v1/tasks/928163
       Server:
@@ -232,47 +204,17 @@ interactions:
       User-Agent:
       - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/v1/tasks/928163
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=delete.testfilt
   response:
     body:
-      string: '{"status": "scheduled", "taskId": "928163", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": null}'
+      string: '{"data": []}'
     headers:
       Content-Length:
-      - '105'
+      - '12'
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
-    status:
-      code: 200
-      message: OK
-- request:
-    body: null
-    headers:
-      Accept:
-      - application/json
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      User-Agent:
-      - python-requests/2.34.2
-    method: GET
-    uri: https://api.dreamhost.com/v1/tasks/928163
-  response:
-    body:
-      string: '{"status": "success", "taskId": "928163", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": "2026-12-11T20:00:02.000Z"}'
-    headers:
-      Content-Length:
-      - '125'
-      Content-Type:
-      - application/json
-      Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
@@ -300,7 +242,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:

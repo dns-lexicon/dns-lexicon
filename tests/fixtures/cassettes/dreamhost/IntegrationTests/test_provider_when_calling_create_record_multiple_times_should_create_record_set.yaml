@@ -27,7 +27,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
@@ -55,7 +55,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
@@ -89,7 +89,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Location:
       - /v1/tasks/928169
       Server:
@@ -109,47 +109,19 @@ interactions:
       User-Agent:
       - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/v1/tasks/928169
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=_acme-challenge.createrecordset
   response:
     body:
-      string: '{"status": "scheduled", "taskId": "928169", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": null}'
+      string: '{"data": [{"name": "_acme-challenge.createrecordset", "domain": "_acme-challenge.createrecordset.lexicon-example.com",
+        "type": "TXT", "value": "challengetoken1", "fields": {"content": "challengetoken1"},
+        "isProtected": false, "managedBy": null}]}'
     headers:
       Content-Length:
-      - '105'
+      - '246'
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
-    status:
-      code: 200
-      message: OK
-- request:
-    body: null
-    headers:
-      Accept:
-      - application/json
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      User-Agent:
-      - python-requests/2.34.2
-    method: GET
-    uri: https://api.dreamhost.com/v1/tasks/928169
-  response:
-    body:
-      string: '{"status": "success", "taskId": "928169", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": "2026-12-11T20:00:02.000Z"}'
-    headers:
-      Content-Length:
-      - '125'
-      Content-Type:
-      - application/json
-      Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
@@ -179,7 +151,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
@@ -213,7 +185,7 @@ interactions:
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Location:
       - /v1/tasks/928170
       Server:
@@ -233,47 +205,22 @@ interactions:
       User-Agent:
       - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/v1/tasks/928170
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=_acme-challenge.createrecordset
   response:
     body:
-      string: '{"status": "scheduled", "taskId": "928170", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": null}'
+      string: '{"data": [{"name": "_acme-challenge.createrecordset", "domain": "_acme-challenge.createrecordset.lexicon-example.com",
+        "type": "TXT", "value": "challengetoken1", "fields": {"content": "challengetoken1"},
+        "isProtected": false, "managedBy": null}, {"name": "_acme-challenge.createrecordset",
+        "domain": "_acme-challenge.createrecordset.lexicon-example.com", "type": "TXT",
+        "value": "challengetoken2", "fields": {"content": "challengetoken2"}, "isProtected":
+        false, "managedBy": null}]}'
     headers:
       Content-Length:
-      - '105'
+      - '482'
       Content-Type:
       - application/json
       Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
-    status:
-      code: 200
-      message: OK
-- request:
-    body: null
-    headers:
-      Accept:
-      - application/json
-      Accept-Encoding:
-      - gzip, deflate
-      Connection:
-      - keep-alive
-      User-Agent:
-      - python-requests/2.34.2
-    method: GET
-    uri: https://api.dreamhost.com/v1/tasks/928170
-  response:
-    body:
-      string: '{"status": "success", "taskId": "928170", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": "2026-12-11T20:00:02.000Z"}'
-    headers:
-      Content-Length:
-      - '125'
-      Content-Type:
-      - application/json
-      Date:
-      - Fri, 11 Dec 2026 20:36:42 GMT
+      - Sat, 12 Dec 2026 03:03:40 GMT
       Server:
       - BaseHTTP/0.6 Python/3.13.18
     status:
