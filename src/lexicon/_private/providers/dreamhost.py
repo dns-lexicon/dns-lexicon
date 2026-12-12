@@ -1,7 +1,5 @@
 """Module provider for DreamHost, using the DreamHost API v1"""
 
-from __future__ import annotations
-
 import base64
 import json
 import logging
