@@ -14,22 +14,34 @@ interactions:
     uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
     body:
-      string: '{"data": [{"name": "@", "domain": "lexicon-example.com", "type": "A",
-        "value": "192.0.2.1", "fields": {"ip": "192.0.2.1"}, "isProtected": false,
-        "managedBy": null}, {"name": "www", "domain": "www.lexicon-example.com", "type":
-        "A", "value": "192.0.2.1", "fields": {"ip": "192.0.2.1"}, "isProtected": false,
-        "managedBy": null}, {"name": "@", "domain": "lexicon-example.com", "type":
-        "NS", "value": "ns1.dreamhost.com", "fields": {"content": "ns1.dreamhost.com"},
-        "isProtected": false, "managedBy": null}]}'
+      string: '{"data":[{"domain":"localhost.lexicon-example.com","type":"A","value":"127.0.0.1","name":"localhost","isProtected":false,"managedBy":null,"fields":{"ip":"127.0.0.1"}},{"domain":"docs.lexicon-example.com","type":"CNAME","value":"docs.example.com","name":"docs","isProtected":false,"managedBy":null,"fields":{"content":"docs.example.com"}},{"domain":"random.fqdntest.lexicon-example.com","type":"TXT","value":"challengetoken","name":"random.fqdntest","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"random.fulltest.lexicon-example.com","type":"TXT","value":"challengetoken","name":"random.fulltest","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"random.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"random.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"updated.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"updated.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.fqdn.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.fqdn","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.full.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.full","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}}]}'
     headers:
-      Content-Length:
-      - '503'
-      Content-Type:
-      - application/json
-      Date:
-      - Sat, 12 Dec 2026 03:03:40 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:36 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '462'
+      ratelimit-reset:
+      - '19'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
     status:
       code: 200
       message: OK
@@ -48,16 +60,34 @@ interactions:
     uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=orig.nameonly.test
   response:
     body:
-      string: '{"data": []}'
+      string: '{"data":[]}'
     headers:
-      Content-Length:
-      - '12'
-      Content-Type:
-      - application/json
-      Date:
-      - Sat, 12 Dec 2026 03:03:40 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:36 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '461'
+      ratelimit-reset:
+      - '19'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
     status:
       code: 200
       message: OK
@@ -81,19 +111,36 @@ interactions:
     uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
     body:
-      string: '{"status": "scheduled", "taskId": "928154", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": null}'
+      string: '{"taskId":"28958160","status":"scheduled","createdAt":"2026-12-12T18:16:37.000Z","completedAt":null}'
     headers:
-      Content-Length:
-      - '105'
-      Content-Type:
-      - application/json
-      Date:
-      - Sat, 12 Dec 2026 03:03:40 GMT
-      Location:
-      - /v1/tasks/928154
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:37 GMT
+      location:
+      - /v1/tasks/28958160
+      ratelimit-limit:
+      - '300'
+      ratelimit-remaining:
+      - '290'
+      ratelimit-reset:
+      - '3579'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
     status:
       code: 202
       message: Accepted
@@ -112,18 +159,34 @@ interactions:
     uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=orig.nameonly.test
   response:
     body:
-      string: '{"data": [{"name": "orig.nameonly.test", "domain": "orig.nameonly.test.lexicon-example.com",
-        "type": "TXT", "value": "challengetoken", "fields": {"content": "challengetoken"},
-        "isProtected": false, "managedBy": null}]}'
+      string: '{"data":[{"domain":"orig.nameonly.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"orig.nameonly.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}}]}'
     headers:
-      Content-Length:
-      - '218'
-      Content-Type:
-      - application/json
-      Date:
-      - Sat, 12 Dec 2026 03:03:40 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:37 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '460'
+      ratelimit-reset:
+      - '18'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
     status:
       code: 200
       message: OK
@@ -142,18 +205,34 @@ interactions:
     uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=orig.nameonly.test
   response:
     body:
-      string: '{"data": [{"name": "orig.nameonly.test", "domain": "orig.nameonly.test.lexicon-example.com",
-        "type": "TXT", "value": "challengetoken", "fields": {"content": "challengetoken"},
-        "isProtected": false, "managedBy": null}]}'
+      string: '{"data":[{"domain":"orig.nameonly.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"orig.nameonly.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}}]}'
     headers:
-      Content-Length:
-      - '218'
-      Content-Type:
-      - application/json
-      Date:
-      - Sat, 12 Dec 2026 03:03:40 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:38 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '459'
+      ratelimit-reset:
+      - '18'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
     status:
       code: 200
       message: OK
@@ -178,19 +257,36 @@ interactions:
     uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
     body:
-      string: '{"status": "scheduled", "taskId": "928155", "createdAt": "2026-12-11T20:00:00.000Z",
-        "completedAt": null}'
+      string: '{"taskId":"28958164","status":"scheduled","createdAt":"2026-12-12T18:16:39.000Z","completedAt":null}'
     headers:
-      Content-Length:
-      - '105'
-      Content-Type:
-      - application/json
-      Date:
-      - Sat, 12 Dec 2026 03:03:40 GMT
-      Location:
-      - /v1/tasks/928155
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:38 GMT
+      location:
+      - /v1/tasks/28958164
+      ratelimit-limit:
+      - '300'
+      ratelimit-remaining:
+      - '298'
+      ratelimit-reset:
+      - '3597'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
     status:
       code: 202
       message: Accepted
@@ -209,18 +305,34 @@ interactions:
     uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=orig.nameonly.test
   response:
     body:
-      string: '{"data": [{"name": "orig.nameonly.test", "domain": "orig.nameonly.test.lexicon-example.com",
-        "type": "TXT", "value": "updated", "fields": {"content": "updated"}, "isProtected":
-        false, "managedBy": null}]}'
+      string: '{"data":[{"domain":"orig.nameonly.test.lexicon-example.com","type":"TXT","value":"updated","name":"orig.nameonly.test","isProtected":false,"managedBy":null,"fields":{"content":"updated"}}]}'
     headers:
-      Content-Length:
-      - '204'
-      Content-Type:
-      - application/json
-      Date:
-      - Sat, 12 Dec 2026 03:03:40 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:39 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '458'
+      ratelimit-reset:
+      - '17'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
     status:
       code: 200
       message: OK

@@ -14,17 +14,34 @@ interactions:
     uri: https://api.dreamhost.com/v1/dns/thisisadomainidonotown.com
   response:
     body:
-      string: '{"code": "domain_not_found", "message": "The domain was not found.",
-        "correlationId": "00000000-0000-0000-0000-000000000000"}'
+      string: '{"code":"domain_not_found","message":"The domain was not found.","correlationId":"6a7ab521-999e-c6c3-41fa-2afa7a89b96a"}'
     headers:
-      Content-Length:
-      - '125'
-      Content-Type:
-      - application/json
-      Date:
-      - Sat, 12 Dec 2026 03:03:39 GMT
-      Server:
-      - BaseHTTP/0.6 Python/3.13.18
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:14 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '497'
+      ratelimit-reset:
+      - '41'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
     status:
       code: 404
       message: Not Found
