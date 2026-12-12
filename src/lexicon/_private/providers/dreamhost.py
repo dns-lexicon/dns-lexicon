@@ -48,6 +48,9 @@ class Provider(BaseProvider):
     identifier for it, so the identifier of a record in Lexicon encodes these
     three values. Changes are applied asynchronously: each one returns a task,
     which is polled until it completes.
+
+    The API has no TTL: records are listed without one, and a TTL given to
+    create or update a record is ignored.
     """
 
     VALID_TYPES: ClassVar[list[str]] = [*_WRITABLE_TYPES, "MX"]
