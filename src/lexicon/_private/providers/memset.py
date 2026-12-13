@@ -40,8 +40,8 @@ class Provider(BaseProvider):
     # Create record. If record already exists with the same content, do nothing'
     def create_record(self, rtype, name, content):
         data = {"type": rtype, "record": self._relative_name(name), "address": content}
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
         data["zone_id"] = self.domain_id
         check_exists = self.list_records(rtype=rtype, name=name, content=content)
         if not check_exists:
@@ -102,8 +102,8 @@ class Provider(BaseProvider):
             data["record"] = self._relative_name(name)
         if content:
             data["address"] = content
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
         data["id"] = identifier
         data["zone_id"] = self.domain_id
 

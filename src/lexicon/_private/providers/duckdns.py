@@ -130,11 +130,10 @@ class Provider(BaseProvider):
 
     # Create record. If the record already exists with the same content, do nothing"
     def create_record(self, rtype, name, content):
-        if self._get_lexicon_option("ttl"):
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
             LOGGER.warning(
-                "create_record: Duck DNS does not support modifying the TTL, ignoring {}".format(
-                    self._get_lexicon_option("ttl")
-                )
+                f"create_record: Duck DNS does not support modifying the TTL, ignoring {ttl}"
             )
 
         if rtype not in ["A", "AAAA", "TXT"]:
@@ -192,11 +191,10 @@ class Provider(BaseProvider):
 
     # Create or update a record.
     def update_record(self, identifier, rtype=None, name=None, content=None):
-        if self._get_lexicon_option("ttl"):
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
             LOGGER.warning(
-                "update_record: Duck DNS does not support modifying the TTL, ignoring {}".format(
-                    self._get_lexicon_option("ttl")
-                )
+                f"update_record: Duck DNS does not support modifying the TTL, ignoring {ttl}"
             )
 
         if not identifier:

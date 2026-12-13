@@ -114,6 +114,18 @@ For instance, if you define two cli arguments: ``--auth-username`` and ``--auth-
 values will be available to your provider via ``self._get_provider_option('auth_username')``
 or ``self._get_provider_option('auth_token')`` respectively.
 
+Use ``self._get_lexicon_ttl()`` to read the TTL that the user requested:
+
+- If the user did not specify a TTL, this method returns the default TTL
+  (``Provider.DEFAULT_TTL``, 3600 seconds). ``create_record`` needs this value.
+- In ``update_record``, the correct call depends on the provider API:
+
+  - If the API keeps the current TTL of a record when the request does not contain a TTL,
+    use ``self._get_lexicon_ttl(use_default=False)``. When the user did not specify a TTL,
+    this call returns ``None``. Thus, the record keeps its TTL, and Lexicon does not reset it to the default.
+  - If the API resets the TTL (or requires a TTL) when the request does not contain a TTL,
+    continue to use the default.
+
 .. note::
 
     Several important notes:

@@ -73,7 +73,7 @@ class NamecomProvider(BaseProvider):
             "type": rtype,
             "host": self._relative_name(name),
             "answer": content,
-            "ttl": self._get_lexicon_option("ttl"),
+            "ttl": self._get_lexicon_ttl(),
         }
 
         if rtype in ("MX", "SRV"):
@@ -151,7 +151,7 @@ class NamecomProvider(BaseProvider):
         else:
             record_id = identifier
 
-        data = {"ttl": self._get_lexicon_option("ttl")}
+        data = {"ttl": self._get_lexicon_ttl()}
 
         # even though the documentation says a type and an answer
         # are required, they are not required actually

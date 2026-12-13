@@ -56,8 +56,8 @@ class Provider(BaseProvider):
 
     # Create record. If record already exists with the same content, do nothing
     def create_record(self, rtype, name, content):
-        if self._get_lexicon_option("ttl"):
-            ttl = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            ttl = self._get_lexicon_ttl()
         else:
             ttl = 300
         name = dns.name.from_text(name).relativize(dns.name.from_text(self.zone))
@@ -109,8 +109,8 @@ class Provider(BaseProvider):
 
     # Create or update a record.
     def update_record(self, identifier, rtype=None, name=None, content=None):
-        if self._get_lexicon_option("ttl"):
-            ttl = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            ttl = self._get_lexicon_ttl()
         else:
             ttl = 300
         if not identifier:

@@ -64,7 +64,7 @@ class Provider(BaseProvider):
                 "Name": name,
                 "Type": rtype,
                 "RData": self._bind_format_target(rtype, content),
-                "TTL": self._get_lexicon_option("ttl"),
+                "TTL": self._get_lexicon_ttl(),
             }
         )
 
@@ -117,14 +117,14 @@ class Provider(BaseProvider):
             resource_record_sets[index]["RData"] = self._bind_format_target(
                 rtype, content
             )
-            resource_record_sets[index]["TTL"] = self._get_lexicon_option("ttl")
+            resource_record_sets[index]["TTL"] = self._get_lexicon_ttl()
         else:
             resource_record_sets.append(
                 {
                     "Name": name,
                     "Type": rtype,
                     "RData": self._bind_format_target(rtype, content),
-                    "TTL": self._get_lexicon_option("ttl"),
+                    "TTL": self._get_lexicon_ttl(),
                 }
             )
 

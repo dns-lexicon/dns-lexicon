@@ -85,7 +85,7 @@ class Provider(BaseProvider):
 
     # Create or update a record.
     def update_record(self, identifier, rtype=None, name=None, content=None):
-        data = {"ttl": self._get_lexicon_option("ttl")}
+        data = {"ttl": self._get_lexicon_ttl()}
         if rtype:
             data["rtype"] = rtype
         if name:

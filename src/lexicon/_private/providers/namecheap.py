@@ -190,7 +190,7 @@ class Provider(BaseProvider):
             short TTL of 60 seconds, it may take 120 seconds for their DNS to
             propagate.
         """
-        return self._get_lexicon_option("ttl")
+        return self._get_lexicon_ttl()
 
     # Create record. If record already exists with the same content, do nothing
     def create_record(self, rtype, name, content):

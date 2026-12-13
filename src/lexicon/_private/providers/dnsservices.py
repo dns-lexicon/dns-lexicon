@@ -67,7 +67,7 @@ class Provider(BaseProvider):
                 "name": self._relative_name(name),
                 "content": content,
             }
-            ttl = self._get_lexicon_option("ttl")
+            ttl = self._get_lexicon_ttl()
             if ttl:
                 data["ttl"] = ttl
             priority = self._get_lexicon_option("priority")
@@ -119,7 +119,7 @@ class Provider(BaseProvider):
             "name": self._relative_name(name),
             "content": content,
         }
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
         if ttl:
             data["ttl"] = ttl
         priority = self._get_lexicon_option("priority")

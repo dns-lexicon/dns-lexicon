@@ -137,7 +137,7 @@ class Provider(BaseProvider):
 
         properties = _build_recordset_from_values(rtype, values)
 
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
         if ttl:
             properties["TTL"] = ttl
 

@@ -256,7 +256,7 @@ class Provider(BaseProvider):
                     {
                         "name": name,
                         "type": rtype,
-                        "ttl": self._get_lexicon_option("ttl") or self.default_ttl,
+                        "ttl": self._get_lexicon_ttl() or self.default_ttl,
                         "data": data,
                     }
                 ]
@@ -271,7 +271,7 @@ class Provider(BaseProvider):
         record = {
             "name": name,
             "type": rtype,
-            "ttl": self._get_lexicon_option("ttl") or self.default_ttl,
+            "ttl": self._get_lexicon_ttl() or self.default_ttl,
             "data": content.split("\n"),
         }
 

@@ -107,8 +107,8 @@ class Provider(BaseProvider):
         data = {
             "records": [{"type": rtype, "name": self._full_name(name), "data": content}]
         }
-        if self._get_lexicon_option("ttl"):
-            data["records"][0]["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["records"][0]["ttl"] = self._get_lexicon_ttl()
 
         try:
             payload = self._post_and_wait(f"/domains/{self.domain_id}/records", data)
@@ -162,8 +162,8 @@ class Provider(BaseProvider):
             data["name"] = self._full_name(name)
         if content:
             data["data"] = content
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         if identifier is None:
             records = self.list_records(rtype, name)

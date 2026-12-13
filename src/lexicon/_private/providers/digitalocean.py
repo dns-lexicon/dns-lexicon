@@ -36,7 +36,7 @@ class Provider(BaseProvider):
 
     def create_record(self, rtype, name, content):
         # check if record already exists
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
 
         if not self.list_records(rtype, name, content):
             record = {
@@ -109,7 +109,7 @@ class Provider(BaseProvider):
         if content:
             data["data"] = content
 
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl(use_default=False)
         if ttl:
             data["ttl"] = ttl
 

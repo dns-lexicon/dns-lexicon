@@ -155,8 +155,8 @@ class Provider(BaseProvider):
     def create_record(self, rtype, name, content):
         # Figure out TTL
         ttl = 43200
-        if self._get_lexicon_option("ttl"):
-            ttl = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            ttl = self._get_lexicon_ttl()
 
         content_entry = self._get_content_entry(rtype)
         if content_entry is None:
@@ -209,9 +209,10 @@ class Provider(BaseProvider):
         if record is None:
             return self.create_record(rtype, name, content)
 
-        # Update ttl if provided
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        # Change the TTL only if the user specified it. If not, keep the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            record["ttl"] = ttl
         # Update name if provided
         if name:
             record["name"] = self._full_name(name)

@@ -137,7 +137,7 @@ class Provider(BaseProvider):
     def _do_create(self, rtype, name, content):
         record = {"name": self._relative_name(name), "type": rtype, "data": content}
 
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
         if ttl:
             record["ttl"] = ttl
 

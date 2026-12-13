@@ -34,7 +34,7 @@ class Provider(BaseProvider):
                     "name": self._full_name(name),
                     "type": rtype,
                     "content": content,
-                    "ttl": self._get_lexicon_option("ttl"),
+                    "ttl": self._get_lexicon_ttl(),
                     "prio": 0,
                     "disabled": False,
                 }

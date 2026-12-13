@@ -51,8 +51,8 @@ class Provider(BaseProvider):
     # Create record. If record already exists with the same content, do nothing'
     def create_record(self, rtype, name, content):
         data = {"type": rtype, "name": self._relative_name(name), "content": content}
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
         payload = self._post(f"/zones/{self.domain_id}/records", data)
 
         LOGGER.debug("create_record: %s", payload)
@@ -111,8 +111,8 @@ class Provider(BaseProvider):
             data["name"] = self._relative_name(name)
         if content:
             data["content"] = content
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         payload = self._put(f"/zones/{self.domain_id}/records/{identifier}", data)
 

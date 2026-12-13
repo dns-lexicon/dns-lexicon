@@ -60,8 +60,8 @@ class Provider(BaseProvider):
 
         record = {"type": rtype, "name": self._full_name(name), "records": content}
 
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["ttl"] = self._get_lexicon_ttl()
 
         if rtype == "TXT":
             # Convert "String" to "\"STRING\""
@@ -159,8 +159,8 @@ class Provider(BaseProvider):
         if rtype:
             data["type"] = rtype
 
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         if content:
             if rtype == "TXT":

@@ -61,7 +61,7 @@ class Provider(BaseProvider):
                 "Value": content,
                 "Type": rtype,
                 "RR": self._relative_name(name),
-                "TTL": self._get_lexicon_option("ttl"),
+                "TTL": self._get_lexicon_ttl(),
             }
             self._request_aliyun("AddDomainRecord", query_params=query_params)
 
@@ -138,7 +138,7 @@ class Provider(BaseProvider):
         if content:
             query_params["Value"] = content
 
-        query_params["TTL"] = self._get_lexicon_option("ttl")
+        query_params["TTL"] = self._get_lexicon_ttl()
         self._request_aliyun("UpdateDomainRecord", query_params=query_params)
 
         return True

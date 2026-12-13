@@ -100,7 +100,7 @@ class Provider(BaseProvider):
             "TTL": "3600",
             "hosted_dns_editrecord": "Submit",
         }
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
         if ttl:
             if ttl <= 0:
                 data["TTL"] = "3600"

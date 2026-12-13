@@ -52,8 +52,7 @@ class Provider(BaseProvider):
                                 "name": name,
                                 "data": content,
                                 "type": rtype,
-                                "ttl": self._get_lexicon_option("ttl")
-                                or self.default_ttl,
+                                "ttl": self._get_lexicon_ttl() or self.default_ttl,
                             },
                         ],
                     },
@@ -155,8 +154,7 @@ class Provider(BaseProvider):
                                 "name": name,
                                 "data": content,
                                 "type": rtype,
-                                "ttl": self._get_lexicon_option("ttl")
-                                or self.default_ttl,
+                                "ttl": self._get_lexicon_ttl() or self.default_ttl,
                             },
                         ],
                     },

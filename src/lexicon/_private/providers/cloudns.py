@@ -62,8 +62,8 @@ class Provider(BaseProvider):
             "host": self._relative_name(name),
             "record": content,
         }
-        if self._get_lexicon_option("ttl"):
-            params["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            params["ttl"] = self._get_lexicon_ttl()
         if self._get_lexicon_option("priority"):
             params["priority"] = self._get_lexicon_option("priority")
         if self._get_provider_option("weight"):
@@ -120,8 +120,8 @@ class Provider(BaseProvider):
             params["host"] = self._relative_name(name)
         if content:
             params["record"] = content
-        if self._get_lexicon_option("ttl"):
-            params["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            params["ttl"] = self._get_lexicon_ttl()
         if self._get_lexicon_option("priority"):
             params["priority"] = self._get_lexicon_option("priority")
         if self._get_provider_option("weight"):

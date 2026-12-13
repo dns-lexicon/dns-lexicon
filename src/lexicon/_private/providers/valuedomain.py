@@ -375,7 +375,7 @@ class Provider(BaseProvider):
     # Create record. If record already exists with the same content, do nothing'
     def create_record(self, rtype: str, name: str, content: str):
         self._assert_initialized()
-        ttl_option = self._get_lexicon_option("ttl")
+        ttl_option = self._get_lexicon_ttl()
         domain_data = vdapi_get_domain_data(self.caller, self.domain)
         rec = self._create_record_data(rtype, self._relative_name(name), content)
 
@@ -450,7 +450,8 @@ class Provider(BaseProvider):
     # Update a record. Identifier must be specified.
     def update_record(self, identifier, rtype=None, name=None, content=None):
         self._assert_initialized()
-        ttl_option = self._get_lexicon_option("ttl")
+        # Keep the current zone TTL if the user did not specify a TTL
+        ttl_option = self._get_lexicon_ttl(use_default=False)
         domain_data = vdapi_get_domain_data(self.caller, self.domain)
         target = [record for record in domain_data.records if record.id() == identifier]
 

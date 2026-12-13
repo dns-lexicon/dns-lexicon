@@ -113,8 +113,8 @@ class Provider(BaseProvider):
             "content": content,
             "data": cf_data,
         }
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
         if (
             self._get_lexicon_option("priority")
             and self._get_lexicon_option("priority").isnumeric()
@@ -199,8 +199,8 @@ class Provider(BaseProvider):
             data["name"] = self._full_name(name)
         if content:
             data["content"] = content
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         payload = self._put(f"/zones/{self.domain_id}/dns_records/{identifier}", data)
 

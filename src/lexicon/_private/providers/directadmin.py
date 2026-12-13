@@ -69,8 +69,8 @@ class Provider(BaseProvider):
             "value": content,
         }
 
-        if self._get_lexicon_option("ttl"):
-            query_params["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            query_params["ttl"] = self._get_lexicon_ttl()
 
         try:
             response = self._get("/CMD_API_DNS_CONTROL", query_params)
@@ -146,6 +146,11 @@ class Provider(BaseProvider):
             "type": rtype,
             "value": content,
         }
+
+        # Send the TTL only if the user specified it.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            query_params["ttl"] = ttl
 
         try:
             response = self._get("/CMD_API_DNS_CONTROL", query_params)

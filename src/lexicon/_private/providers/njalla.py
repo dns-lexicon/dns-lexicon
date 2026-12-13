@@ -51,8 +51,8 @@ class Provider(BaseProvider):
             "content": content,
             "ttl": 10800,
         }
-        if self._get_lexicon_option("ttl"):
-            params["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            params["ttl"] = self._get_lexicon_ttl()
         result = self._api_call("add-record", params)
 
         LOGGER.debug("create_record: %s", result)
@@ -95,6 +95,10 @@ class Provider(BaseProvider):
             identifier = self._get_record_identifier(rtype=rtype, name=name)
 
         params = {"id": identifier, "domain": self.domain, "content": content}
+        # Send the TTL only if the user specified it. If not, the API keeps the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            params["ttl"] = ttl
         result = self._api_call("edit-record", params)
 
         LOGGER.debug("update_record: %s", result)

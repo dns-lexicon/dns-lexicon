@@ -128,7 +128,7 @@ class Provider(BaseProvider):
                 "type": rtype,
                 "name": self._relative_name(name),
                 "content": content,
-                "expire": self._get_lexicon_option("ttl"),
+                "expire": self._get_lexicon_ttl(),
             },
         }
 
@@ -221,6 +221,10 @@ class Provider(BaseProvider):
         self._request("DELETE", f"/domains/{self.domain}/dns", data=data)
 
         data["dnsEntry"]["content"] = content
+        # Change the TTL only if the user specified it. If not, keep the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            data["dnsEntry"]["expire"] = int(ttl)
 
         self._post(f"/domains/{self.domain}/dns", data=data)
 
