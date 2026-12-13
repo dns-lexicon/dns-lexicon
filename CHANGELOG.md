@@ -17,6 +17,9 @@ To add a changelog entry, read changelog.d/README.md and add a fragment file the
 
 ### Fixed
 * erroneous name server entries for provider deSEC (#120)
+* The `auto` provider detects `duckdns`, `hetzner`, `inwx`, `joker`, `njalla`,
+  `oci` and `qcloud`: their nameserver lists held full hostnames, which never
+  matched the nameserver domains (#125)
 * The `auto` provider now checks the optional dependencies of the provider it resolves,
   giving the same "pip install dns-lexicon[...]" error as when that provider is named directly.
 * The `auto` provider works again: since 3.26.0 it failed with
