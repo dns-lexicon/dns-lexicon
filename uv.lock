@@ -878,7 +878,7 @@ wheels = [
 
 [[package]]
 name = "dns-lexicon"
-version = "3.27.0"
+version = "3.28.0"
 source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },

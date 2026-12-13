@@ -8,6 +8,18 @@ To add a changelog entry, read changelog.d/README.md and add a fragment file the
 
 <!-- towncrier release notes start -->
 
+## 3.28.0 - 13/12/2026
+
+### Fixed
+* The `dreamhost` provider uses the DreamHost API v1, since the legacy API is
+  retired. It needs a new API key with the `dns:read` and `dns:write`
+  permissions; MX records can be listed but not changed (#129)
+* easydns: list an apex record by the name of its zone, rather than with "." or
+  "@." in front of it, so that a filter by name finds it
+* easydns: send the target of a CNAME with its trailing dot, which easyDNS needs
+  to read it as absolute, and list a target held without it as the name that
+  easyDNS serves
+
 ## 3.27.0 - 13/12/2026
 
 ### Modified
