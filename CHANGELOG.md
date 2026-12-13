@@ -8,6 +8,23 @@ To add a changelog entry, read changelog.d/README.md and add a fragment file the
 
 <!-- towncrier release notes start -->
 
+## 3.27.0 - 13/12/2026
+
+### Modified
+* The `get_nameservers` static method of providers is renamed `get_ns_domains`,
+  as it returns the domains of the nameservers, not their FQDNs. Out-of-tree
+  providers must rename it.
+
+### Fixed
+* erroneous name server entries for provider deSEC (#120)
+* The `auto` provider now checks the optional dependencies of the provider it resolves,
+  giving the same "pip install dns-lexicon[...]" error as when that provider is named directly.
+* The `auto` provider works again: since 3.26.0 it failed with
+  `AttributeError: type object 'Provider' has no attribute 'filter_required_extras'`
+* distinguish an unspecified TTL from an explicit one: on update, providers whose
+  API keeps the current TTL no longer reset it to 3600 when `--ttl` is not given,
+  and several providers that ignored `--ttl` on update now apply it
+
 ## 3.26.0 - 01/11/2026
 
 ### Added
