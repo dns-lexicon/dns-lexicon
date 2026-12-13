@@ -64,7 +64,8 @@ create_record
 -  **Normal Behavior** Create a new DNS record. Return the boolean
    ``True`` if the operation is successful.
 -  **If Record Already Exists** Do nothing. **DO NOT** raise an exception.
--  **TTL** If the TTL is not specified or is ``0``, use a reasonable default.
+-  **TTL** If the TTL is not specified, use the default TTL.
+   ``self._get_lexicon_ttl()`` returns this value.
 -  **Record Sets** If the service supports record sets, create a new record
    set or add the value to the existing record set, as necessary.
 
@@ -92,7 +93,9 @@ update_record
 -  **TTL**
 
    -  If the TTL is not specified, do not change the TTL.
-   -  If the TTL is ``0``, reset it to a reasonable default.
+      ``self._get_lexicon_ttl(use_default=False)`` returns ``None`` in this case.
+   -  If the provider API resets the TTL (or requires a TTL) when the request does not contain a TTL,
+      send the default TTL. The `developer guide`_ gives more data.
 
 -  **No Match** Throw exception?
 
@@ -111,6 +114,8 @@ delete_record
       records.
 
 -  **No Match** Do nothing. **DO NOT** raise an exception.
+
+.. _developer guide: ./developer_guide.html
 
 Code documentation
 ==================
