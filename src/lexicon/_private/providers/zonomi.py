@@ -100,8 +100,8 @@ class Provider(BaseProvider):
         if name is not None:
             request["name"] = self._full_name(name)
 
-        if self._get_lexicon_option("ttl"):
-            request["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            request["ttl"] = self._get_lexicon_ttl()
 
         if self._get_lexicon_option("priority"):
             request["prio"] = self._get_lexicon_option("priority")
@@ -178,8 +178,8 @@ class Provider(BaseProvider):
             request["name"] = self._full_name(name)
         if content is not None:
             request["value"] = content
-        if self._get_lexicon_option("ttl"):
-            request["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            request["ttl"] = self._get_lexicon_ttl()
         if self._get_lexicon_option("priority"):
             request["prio"] = self._get_lexicon_option("priority")
 

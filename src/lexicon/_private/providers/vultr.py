@@ -63,8 +63,8 @@ class Provider(BaseProvider):
             "data": self._add_quotes(rtype, content),
             "priority": 0,
         }
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["ttl"] = self._get_lexicon_ttl()
 
         result = self._post(f"/domains/{self.domain_id}/records", record)
         LOGGER.debug("create_record: %s", result["record"]["id"])
@@ -134,6 +134,11 @@ class Provider(BaseProvider):
             content = self._add_quotes(record["type"], content)
             if content != record["content"]:
                 new_record["data"] = content
+
+        # Send the TTL only if the user specified it. If not, the API keeps the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl and int(ttl) != record.get("ttl"):
+            new_record["ttl"] = ttl
 
         if new_record == {}:
             LOGGER.debug("update_record (nothing to do): %s", True)

@@ -248,11 +248,17 @@ class Provider(BaseProvider):
         # It can be omitted in PATCH requests, which keeps the RR's current TTL
         if data:
             ttl_cur = int(data.get("ttl", 0))
-            ttl_opt = int(self._get_lexicon_option("ttl") or 3600)
-            if ttl_cur == ttl_opt or (action == "PATCH" and ttl_cur < 3600):
+            ttl_spec = self._get_lexicon_ttl(use_default=False)
+            ttl_opt = int(ttl_spec or self.DEFAULT_TTL)
+            if (
+                (action == "PATCH" and not ttl_spec)
+                or ttl_cur == ttl_opt
+                or (action == "PATCH" and ttl_cur < 3600)
+            ):
+                # Keep the current value if the user did not specify a TTL
                 # Preserve current value if under 3600, this is necessary for dynDNS use cases
                 # The API clamps values under 3600 (if set) but keeps the current if unset
-                del data["ttl"]
+                data.pop("ttl", None)
             else:
                 # Override by user / set default
                 data["ttl"] = str(ttl_opt)

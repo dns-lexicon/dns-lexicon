@@ -114,8 +114,8 @@ class Provider(BaseProvider):
                 }
             ]
         }
-        if self._get_lexicon_option("ttl"):
-            data["records"][0]["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["records"][0]["ttl"] = self._get_lexicon_ttl()
 
         payload = {"success": True}
         try:
@@ -220,8 +220,8 @@ class Provider(BaseProvider):
             data["host"] = self._relative_name(name)
         if content:
             data["records"][0]["data"] = content
-        if self._get_lexicon_option("ttl"):
-            data["records"][0]["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["records"][0]["ttl"] = self._get_lexicon_ttl()
 
         LOGGER.debug(data)
 

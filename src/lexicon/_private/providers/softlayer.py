@@ -74,7 +74,7 @@ class Provider(BaseProvider):
             return True
 
         name = self._relative_name(name)
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
         payload = self.sl_dns.create_record(self.domain_id, name, rtype, content, ttl)
 
         LOGGER.debug("create_record: %s", payload)
@@ -123,8 +123,9 @@ class Provider(BaseProvider):
             record["host"] = self._relative_name(name)
         if content:
             record["data"] = content
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            record["ttl"] = ttl
 
         self.sl_dns.edit_record(record)
 

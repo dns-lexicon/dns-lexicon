@@ -73,7 +73,7 @@ class Provider(BaseProvider):
 
         identifier = self._identifier_encode(rtype, name)
         endpoint = f"/zones/{self.domain_id}/recordsets/{name}/{rtype}"
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
         record = {"value": content}
 
         existing_recordset = self._get_recordset(name, rtype)

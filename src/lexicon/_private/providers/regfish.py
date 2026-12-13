@@ -48,8 +48,8 @@ class Provider(BaseProvider):
             "name": self._fqdn_name(name),
             "data": content,
         }
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
         if (
             self._get_lexicon_option("priority")
             and self._get_lexicon_option("priority").isnumeric()
@@ -129,8 +129,9 @@ class Provider(BaseProvider):
             data["name"] = self._fqdn_name(name)
         if content:
             data["data"] = content
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            data["ttl"] = ttl
 
         payload = self._patch(f"/dns/rr/{identifier}", data)
 

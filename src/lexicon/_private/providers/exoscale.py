@@ -52,8 +52,8 @@ class Provider(BaseProvider):
             "name": self._relative_name(name),
             "content": content,
         }
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["ttl"] = self._get_lexicon_ttl()
         if self._get_lexicon_option("priority"):
             record["prio"] = self._get_lexicon_option("priority")
 
@@ -121,8 +121,8 @@ class Provider(BaseProvider):
             record["name"] = self._relative_name(name)
         if content:
             record["content"] = content
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["ttl"] = self._get_lexicon_ttl()
         if self._get_lexicon_option("priority"):
             record["prio"] = self._get_lexicon_option("priority")
 

@@ -179,7 +179,7 @@ class Provider(BaseProvider):
             raise AuthenticationError("No domain found")
 
     def _change_record_sets(self, action, rtype, name, content):
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
         resource_records = []
         if isinstance(content, list):
             for i in content:

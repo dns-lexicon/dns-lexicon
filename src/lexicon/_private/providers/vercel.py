@@ -100,8 +100,8 @@ class Provider(BaseProvider):
 
         data = {"type": rtype, "name": self._relative_name(name), "value": content}
 
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         result = self._post(f"/v2/domains/{self.domain}/records", data)
 
@@ -142,8 +142,8 @@ class Provider(BaseProvider):
             data["name"] = self._relative_name(records[0]["name"])
         if not content:
             data["value"] = records[0]["content"]
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         result = self._post(f"/v2/domains/{self.domain}/records", data)
         self._delete(f"/v2/domains/{self.domain}/records/{records[0]['id']}")

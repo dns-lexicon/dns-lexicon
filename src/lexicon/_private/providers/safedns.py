@@ -151,6 +151,10 @@ class Provider(BaseProvider):
             data["type"] = rtype
         if content:
             data["content"] = content
+        # Send the TTL only if the user specified it. If not, the API keeps the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            data["ttl"] = ttl
 
         self._patch(f"/zones/{self.domain}/records/{identifier}", data)
 

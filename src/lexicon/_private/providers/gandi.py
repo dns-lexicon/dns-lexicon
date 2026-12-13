@@ -102,7 +102,7 @@ class Provider(BaseProvider):
                 rtype,
                 self._relative_name(name),
                 content,
-                self._get_lexicon_option("ttl") or self.default_ttl,
+                self._get_lexicon_ttl() or self.default_ttl,
             )
 
         current_values = [
@@ -115,14 +115,14 @@ class Provider(BaseProvider):
             )
             if current_values:
                 record = {"rrset_values": current_values + [content]}
-                if self._get_lexicon_option("ttl"):
-                    record["rrset_ttl"] = max(self._get_lexicon_option("ttl"), 300)
+                if self._get_lexicon_ttl():
+                    record["rrset_ttl"] = max(self._get_lexicon_ttl(), 300)
                 self._put(url, record)
             else:
                 record = {"rrset_values": [content]}
                 # add the ttl, if this is a new record
-                if self._get_lexicon_option("ttl"):
-                    record["rrset_ttl"] = max(self._get_lexicon_option("ttl"), 300)
+                if self._get_lexicon_ttl():
+                    record["rrset_ttl"] = max(self._get_lexicon_ttl(), 300)
                 self._post(url, record)
         LOGGER.debug("create_record: %s", True)
         return True
@@ -186,7 +186,13 @@ class Provider(BaseProvider):
         'content' should be a string or a list of strings
         """
         if self.protocol == "rpc":
-            return self.rpc_helper.update_record(identifier, rtype, name, content)
+            return self.rpc_helper.update_record(
+                identifier,
+                rtype,
+                name,
+                content,
+                self._get_lexicon_ttl(use_default=False),
+            )
 
         data = {}
         if rtype:
@@ -198,6 +204,10 @@ class Provider(BaseProvider):
                 data["rrset_values"] = list(content)
             else:
                 data["rrset_values"] = [content]
+        # Send the TTL only if the user specified it.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            data["rrset_ttl"] = max(int(ttl), 300)
         if rtype is not None:
             # replace the records of a specific rtype
             effect_id = identifier or self._relative_name(name)
@@ -389,7 +399,7 @@ class GandiRPCSubProvider:
         return records
 
     # Update a record. Identifier or type+name+content
-    def update_record(self, identifier, rtype=None, name=None, content=None):
+    def update_record(self, identifier, rtype=None, name=None, content=None, ttl=None):
         """Updates the specified record in a new Gandi zone."""
         if not identifier:
             records = self.list_records(rtype, name)
@@ -434,6 +444,9 @@ class GandiRPCSubProvider:
                     rec["value"] = (
                         self._txt_encode(content) if rec["type"] == "TXT" else content
                     )
+                # Change the TTL only if the user specified it. If not, keep the current TTL.
+                if ttl:
+                    rec["ttl"] = int(ttl)
 
                 records = self._api.domain.zone.record.update(
                     self._api_key, self._zone_id, version, {"id": records[0]["id"]}, rec

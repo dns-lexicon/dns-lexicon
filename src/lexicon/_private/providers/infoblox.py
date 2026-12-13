@@ -250,7 +250,8 @@ class Provider(BaseProvider):
 
     def _update_record_internal(self, identifier, rtype=None, name=None, content=None):
         uri = self.api_endpoint + identifier
-        payload = self._generate_payload(rtype, name, content)
+        # Infoblox WAPI keeps the current TTL if the request does not contain a TTL
+        payload = self._generate_payload(rtype, name, content, use_default_ttl=False)
         # remove view and name from the payload, as they can not be updated
         del payload["view"]
         del payload["name"]
@@ -286,7 +287,7 @@ class Provider(BaseProvider):
         return False
 
     # Helpers
-    def _generate_payload(self, rtype, name, content):
+    def _generate_payload(self, rtype, name, content, use_default_ttl=True):
         # build full object as required by Infoblox WAPI
         payload = {}
         payload["view"] = self.view
@@ -295,8 +296,9 @@ class Provider(BaseProvider):
             payload[IB_TYPE2CONTENT[rtype.upper()][0]] = '"' + content + '"'
         else:
             payload[IB_TYPE2CONTENT[rtype.upper()][0]] = content
-        if self._get_lexicon_option("ttl"):
-            payload["ttl"] = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl(use_default=use_default_ttl)
+        if ttl:
+            payload["ttl"] = ttl
             payload["use_ttl"] = True
         # MX and SRV have additional fields
         if rtype.upper() == "MX":

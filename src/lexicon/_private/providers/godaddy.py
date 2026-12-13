@@ -97,7 +97,7 @@ class Provider(BaseProvider):
     def create_record(self, rtype, name, content):
         root_domain = self.get_root_domain_name()
         relative_name = self._relative_name(name)
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
 
         # Retrieve existing data in DNS zone.
         records = self._get(f"/domains/{root_domain}/records/{rtype}/{relative_name}")
@@ -214,6 +214,10 @@ class Provider(BaseProvider):
         matching_record["type"] = rtype
         matching_record["name"] = relative_name
         matching_record["data"] = content
+        # Change the TTL only if the user specified it. If not, keep the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            matching_record["ttl"] = int(ttl)
 
         # Actual update, with two possible strategies
         root_domain = self.get_root_domain_name()

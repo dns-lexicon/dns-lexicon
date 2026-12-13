@@ -253,8 +253,8 @@ class Provider(BaseProvider):
 
     # Adds TTL parameter if passed as argument to lexicon.
     def _add_ttl(self, data):
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = int(self._get_lexicon_option("ttl"))
+        if self._get_lexicon_ttl():
+            data["ttl"] = int(self._get_lexicon_ttl())
 
     # Adds priority parameter if passed as argument to lexicon.
     def _add_priority(self, data):

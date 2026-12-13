@@ -53,8 +53,8 @@ class Provider(BaseProvider):
             content = content.rstrip(".") + "."
 
         querystring = f"domain={self.domain_id}&type={rtype}&subdomain={self._relative_name(name)}&content={content}"
-        if self._get_lexicon_option("ttl"):
-            querystring += f"&ttl={self._get_lexicon_option('ttl')}"
+        if self._get_lexicon_ttl():
+            querystring += f"&ttl={self._get_lexicon_ttl()}"
 
         payload = self._post("/add", {}, querystring)
 
@@ -137,6 +137,10 @@ class Provider(BaseProvider):
             data += f"&subdomain={self._relative_name(name)}"
         if content:
             data += f"&content={content}"
+        # Send the TTL only if the user specified it. If not, the API keeps the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            data += f"&ttl={ttl}"
 
         payload = self._post(
             "/edit", {}, f"domain={self.domain_id}&record_id={identifier}" + data
