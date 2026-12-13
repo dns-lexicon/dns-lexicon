@@ -1,25 +1,48 @@
 interactions:
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-list_records&format=json
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
-    body: {string: !!python/unicode '{"result":"success","data":[{"type":"A","record":"lexicon-example.com"}]}'}
+    body:
+      string: '{"data":[]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:52:41 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:14 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '498'
+      ratelimit-reset:
+      - '42'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
 version: 1

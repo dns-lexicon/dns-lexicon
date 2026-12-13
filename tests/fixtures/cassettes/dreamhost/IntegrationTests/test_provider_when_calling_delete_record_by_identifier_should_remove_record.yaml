@@ -1,117 +1,383 @@
 interactions:
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-list_records&format=json
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
-    body: {string: !!python/unicode '{"result":"success","data":[{"type":"A","record":"lexicon-example.com"}]}'}
+    body:
+      string: '{"data":[{"domain":"localhost.lexicon-example.com","type":"A","value":"127.0.0.1","name":"localhost","isProtected":false,"managedBy":null,"fields":{"ip":"127.0.0.1"}},{"domain":"docs.lexicon-example.com","type":"CNAME","value":"docs.example.com","name":"docs","isProtected":false,"managedBy":null,"fields":{"content":"docs.example.com"}},{"domain":"orig.nameonly.test.lexicon-example.com","type":"TXT","value":"updated","name":"orig.nameonly.test","isProtected":false,"managedBy":null,"fields":{"content":"updated"}},{"domain":"random.fqdntest.lexicon-example.com","type":"TXT","value":"challengetoken","name":"random.fqdntest","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"random.fulltest.lexicon-example.com","type":"TXT","value":"challengetoken","name":"random.fulltest","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"random.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"random.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"updated.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"updated.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"updated.testfqdn.lexicon-example.com","type":"TXT","value":"challengetoken","name":"updated.testfqdn","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"updated.testfull.lexicon-example.com","type":"TXT","value":"challengetoken","name":"updated.testfull","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.fqdn.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.fqdn","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.full.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.full","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}}]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:53:58 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:45 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '447'
+      ratelimit-reset:
+      - '10'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-add_record&format=json&record=delete.testid.lexicon-example.com&value=challengetoken&type=TXT
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=delete.testid
   response:
-    body: {string: !!python/unicode '{"result":"success","data":"record_added"}'}
+    body:
+      string: '{"data":[]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:54:02 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:46 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '446'
+      ratelimit-reset:
+      - '10'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
 - request:
-    body: !!python/unicode '{}'
+    body: '{"records": [{"name": "delete.testid", "type": "TXT", "fields": {"content":
+      "challengetoken"}}]}'
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
-    method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-list_records&format=json
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '96'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
-    body: {string: !!python/unicode '{"result":"success","data":[{"value":"challengetoken","record":"random.test.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"record":"docs.lexicon-example.com","value":"docs.example.com","type":"CNAME","zone":"lexicon-example.com"},{"record":"localhost.lexicon-example.com","value":"127.0.0.1","type":"A","zone":"lexicon-example.com","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.fqdn.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.full.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.test.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"orig.test.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"delete.testid.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"}]}'}
+    body:
+      string: '{"taskId":"28958189","status":"scheduled","createdAt":"2026-12-12T18:16:47.000Z","completedAt":null}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:53:58 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:47 GMT
+      location:
+      - /v1/tasks/28958189
+      ratelimit-limit:
+      - '300'
+      ratelimit-remaining:
+      - '287'
+      ratelimit-reset:
+      - '3570'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 202
+      message: Accepted
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-remove_record&format=json&record=delete.testid.lexicon-example.com&value=challengetoken&type=TXT
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=delete.testid
   response:
-    body: {string: !!python/unicode '{"result":"success","data":"record_removed"}'}
+    body:
+      string: '{"data":[{"domain":"delete.testid.lexicon-example.com","type":"TXT","value":"challengetoken","name":"delete.testid","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}}]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:54:05 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:47 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '445'
+      ratelimit-reset:
+      - '8'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-list_records&format=json
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=delete.testid
   response:
-    body: {string: !!python/unicode '{"result":"success","data":[{"value":"challengetoken","record":"random.test.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"record":"docs.lexicon-example.com","value":"docs.example.com","type":"CNAME","zone":"lexicon-example.com"},{"record":"localhost.lexicon-example.com","value":"127.0.0.1","type":"A","zone":"lexicon-example.com","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.fqdn.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.full.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.test.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"orig.test.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"}]}'}
+    body:
+      string: '{"data":[{"domain":"delete.testid.lexicon-example.com","type":"TXT","value":"challengetoken","name":"delete.testid","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}}]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:54:07 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:47 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '444'
+      ratelimit-reset:
+      - '8'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"record": {"name": "delete.testid", "type": "TXT", "value": "challengetoken"}}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '79'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: DELETE
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
+  response:
+    body:
+      string: '{"taskId":"28958192","status":"scheduled","createdAt":"2026-12-12T18:16:48.000Z","completedAt":null}'
+    headers:
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:48 GMT
+      location:
+      - /v1/tasks/28958192
+      ratelimit-limit:
+      - '100'
+      ratelimit-remaining:
+      - '99'
+      ratelimit-reset:
+      - '3600'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=delete.testid
+  response:
+    body:
+      string: '{"data":[]}'
+    headers:
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:48 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '443'
+      ratelimit-reset:
+      - '7'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=delete.testid
+  response:
+    body:
+      string: '{"data":[]}'
+    headers:
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:16:49 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '442'
+      ratelimit-reset:
+      - '7'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
 version: 1

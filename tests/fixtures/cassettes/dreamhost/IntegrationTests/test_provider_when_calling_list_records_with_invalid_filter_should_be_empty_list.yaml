@@ -1,48 +1,94 @@
 interactions:
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-list_records&format=json
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
-    body: {string: !!python/unicode '{"result":"success","data":[{"type":"A","record":"lexicon-example.com"}]}'}
+    body:
+      string: '{"data":[{"domain":"localhost.lexicon-example.com","type":"A","value":"127.0.0.1","name":"localhost","isProtected":false,"managedBy":null,"fields":{"ip":"127.0.0.1"}},{"domain":"docs.lexicon-example.com","type":"CNAME","value":"docs.example.com","name":"docs","isProtected":false,"managedBy":null,"fields":{"content":"docs.example.com"}},{"domain":"orig.nameonly.test.lexicon-example.com","type":"TXT","value":"updated","name":"orig.nameonly.test","isProtected":false,"managedBy":null,"fields":{"content":"updated"}},{"domain":"random.fqdntest.lexicon-example.com","type":"TXT","value":"challengetoken","name":"random.fqdntest","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"random.fulltest.lexicon-example.com","type":"TXT","value":"challengetoken","name":"random.fulltest","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"random.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"random.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"updated.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"updated.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"updated.testfqdn.lexicon-example.com","type":"TXT","value":"challengetoken","name":"updated.testfqdn","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"updated.testfull.lexicon-example.com","type":"TXT","value":"challengetoken","name":"updated.testfull","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.createrecordset.lexicon-example.com","type":"TXT","value":"challengetoken1","name":"_acme-challenge.createrecordset","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken1"}},{"domain":"_acme-challenge.createrecordset.lexicon-example.com","type":"TXT","value":"challengetoken2","name":"_acme-challenge.createrecordset","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken2"}},{"domain":"_acme-challenge.fqdn.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.fqdn","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.full.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.full","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.noop.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.noop","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}},{"domain":"_acme-challenge.test.lexicon-example.com","type":"TXT","value":"challengetoken","name":"_acme-challenge.test","isProtected":false,"managedBy":null,"fields":{"content":"challengetoken"}}]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:54:28 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:17:04 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '482'
+      ratelimit-reset:
+      - '51'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-list_records&format=json
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=filter.thisdoesnotexist
   response:
-    body: {string: !!python/unicode '{"result":"success","data":[{"value":"challengetoken","record":"random.test.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"record":"docs.lexicon-example.com","value":"docs.example.com","type":"CNAME","zone":"lexicon-example.com"},{"record":"localhost.lexicon-example.com","value":"127.0.0.1","type":"A","zone":"lexicon-example.com","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.fqdn.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.full.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.test.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"orig.test.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"},{"value":"challengetoken","record":"_acme-challenge.noop.lexicon-example.com","type":"TXT","zone":"lexicon-example.com"}]}'}
+    body:
+      string: '{"data":[]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:54:29 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      access-control-expose-headers:
+      - Correlation-ID,Location,WWW-Authenticate,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,Retry-After
+      content-type:
+      - application/json; charset=utf-8
+      date:
+      - Sat, 12 Dec 2026 18:17:05 GMT
+      ratelimit-limit:
+      - '500'
+      ratelimit-remaining:
+      - '481'
+      ratelimit-reset:
+      - '51'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains
+      vary:
+      - Origin
+      x-content-type-options:
+      - nosniff
+      x-dns-prefetch-control:
+      - 'off'
+      x-download-options:
+      - noopen
+      x-frame-options:
+      - SAMEORIGIN
+      x-xss-protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
 version: 1
