@@ -10,38 +10,38 @@ Using pip
 
 .. warning::
 
-    It is strongly advised with pip to install Lexicon in a Python virtual environment,
-    in order to avoid interference between Python modules preinstalled on your system as
-    OS packages and modules installed by pip (see https://docs.python-guide.org/dev/virtualenvs/).
+    When you use pip, install Lexicon in a Python virtual environment.
+    This prevents conflicts between the Python modules that your OS packages install
+    and the modules that pip installs (see https://docs.python-guide.org/dev/virtualenvs/).
 
-To use Lexicon as a CLI application, do the following:
+To use Lexicon as a CLI application, run this command:
 
 .. code-block:: bash
 
     $ pip install dns-lexicon
 
-Some providers (like Route53 and TransIP) require additional dependencies. You can install
-the `provider specific dependencies`_ separately:
+Some providers (for example Route53 and OCI) need more dependencies. You can install
+these `provider-specific dependencies`_ separately:
 
-.. _provider specific dependencies: https://github.com/dns-lexicon/dns-lexicon/blob/main/setup.py#L34-L44
+.. _provider-specific dependencies: https://github.com/dns-lexicon/dns-lexicon/blob/main/pyproject.toml
 
 .. code-block:: bash
 
     $ pip install dns-lexicon[route53]
 
-To install lexicon with the additional dependencies of every provider, do the following:
+To install Lexicon with the dependencies of all providers, run this command:
 
 .. code-block:: bash
 
     $ pip install dns-lexicon[full]
 
-You can also install the latest version from the repository directly.
+You can also install the latest version directly from the repository:
 
 .. code-block:: bash
 
     $ pip install git+https://github.com/dns-lexicon/dns-lexicon.git
 
-and with Route 53 provider dependencies:
+To do the same with the dependencies of the Route53 provider, run this command:
 
 .. code-block:: bash
 
@@ -50,11 +50,11 @@ and with Route 53 provider dependencies:
 Using Docker
 ------------
 
-Lexicon is prepackaged as a Docker image available in the Github Container Registry. The name of the image is ``ghcr.io/dns-lexicon/dns-lexicon``.
+A Docker image of Lexicon is available in the GitHub Container Registry. The name of the image is ``ghcr.io/dns-lexicon/dns-lexicon``.
 
-You can either use the latest version available, or pin to a specific version (eg. ``ghcr.io/dns-lexicon/dns-lexicon:3.20.1`` to use version ``3.20.1``).
+You can use the latest version, or you can pin a specific version. For example, use ``ghcr.io/dns-lexicon/dns-lexicon:3.20.1`` to get version ``3.20.1``.
 
-Lexicon CLI flags can be passed directly to the Docker image to execute Lexicon:
+To run Lexicon, give the Lexicon CLI flags directly to the Docker image:
 
 .. code-block:: bash
 
@@ -63,7 +63,7 @@ Lexicon CLI flags can be passed directly to the Docker image to execute Lexicon:
 Using your OS package manager
 -----------------------------
 
-Lexicon is available in various Linux distributions. Please search for `lexicon` or `dns-lexicon` package in https://pkgs.org.
+Many Linux distributions supply Lexicon. To find a package, search for `lexicon` or `dns-lexicon` on https://pkgs.org.
 
 Usage
 =====
@@ -93,11 +93,11 @@ Usage
                             specify the directory where to search lexicon.yml and lexicon_[provider].yml configuration files (default: current directory).
       --resolve-zone-name   trigger an active resolution of the zone name for the given domain using DNS queries
 
-Using the lexicon CLI is pretty simple:
+Examples of Lexicon CLI commands:
 
 .. code-block:: bash
 
-    # setup provider environmental variables:
+    # set the environment variables of the provider:
     export LEXICON_CLOUDFLARE_USERNAME="myusername@example.com"
     export LEXICON_CLOUDFLARE_TOKEN="cloudflare-api-token"
 
@@ -107,7 +107,7 @@ Using the lexicon CLI is pretty simple:
     # create a new TXT record on cloudflare
     lexicon cloudflare create www.example.com TXT --name="_acme-challenge.www.example.com." --content="challenge token"
 
-    # delete a  TXT record on cloudflare
+    # delete a TXT record on cloudflare
     lexicon cloudflare delete www.example.com TXT --name="_acme-challenge.www.example.com." --content="challenge token"
     lexicon cloudflare delete www.example.com TXT --identifier="cloudflare record id"
 
@@ -117,29 +117,30 @@ Configuration
 Authentication
 --------------
 
-Most supported DNS services provide an API token, however each service implements authentication differently.
-Lexicon attempts to standardize authentication around the following CLI flags:
+Most supported DNS services supply an API token. But each service does authentication in a different way.
+Lexicon tries to use the same CLI flags for authentication on all services:
 
-- ``--auth-username`` - For DNS services that require it, this is usually the account id or email address
-- ``--auth-password`` - For DNS services that do not provide an API token, this is usually the account password
-- ``--auth-token`` - This is the most common auth method, the API token provided by the DNS service
+- ``--auth-username`` - For DNS services that require it. Usually, this is the account ID or the email address.
+- ``--auth-password`` - For DNS services that do not supply an API token. Usually, this is the account password.
+- ``--auth-token`` - The most common authentication method. This is the API token that the DNS service supplies.
 
-You can see all the ``--auth-*`` flags for a specific service by reading the DNS service specific help:
+To see all the ``--auth-*`` flags of one service, read the help of that service:
 ``lexicon cloudflare -h``
 
-Environmental variables
------------------------
+Environment variables
+---------------------
 
-Instead of providing authentication information via the CLI, you can also specify them via environmental
-variables. Every DNS service and auth flag maps to an environmental variable as follows:
+You can give the authentication data in environment variables instead of CLI flags.
+Each pair of DNS service and authentication flag has one environment variable, with this name format:
 ``LEXICON_{DNS Provider Name}_{Auth Type}``
 
-So instead of specifying ``--auth-username`` and ``--auth-token`` flags when calling ``lexicon cloudflare ...``,
-you could instead set the ``LEXICON_CLOUDFLARE_USERNAME`` and ``LEXICON_CLOUDFLARE_TOKEN`` environmental variables.
+For example, when you run ``lexicon cloudflare ...``, you do not have to give the ``--auth-username`` and
+``--auth-token`` flags. You can set the ``LEXICON_CLOUDFLARE_USERNAME`` and ``LEXICON_CLOUDFLARE_TOKEN``
+environment variables instead.
 
-Injection of Lexicon general options also works with environment variables, using the ``LEXICON_`` prefix: for 
-instance ``LEXICON_DELEGATED`` can be used to setup the ``--delegated`` option (see next paragraph for the purpose
-of this option).
+You can also set the Lexicon general options with environment variables that have the ``LEXICON_`` prefix.
+For example, use ``LEXICON_DELEGATED`` to set the ``--delegated`` option. The next section tells the purpose
+of this option.
 
 .. code-block:: bash
 
@@ -148,26 +149,26 @@ of this option).
 Resolution of the zone name
 ---------------------------
 
-Given the provided domain, Lexicon must determine what is the actual zone name that needs to be queried.
+For the domain that you give, Lexicon must find the actual DNS zone name to query.
 
-If the decision is "easy" for second-level domains (like ``example.com``), it is not the case for higher level
-domains. For instance ``example.com`` DNS zone could declare a delegation of subdomain ``sub.example.com`` to
-another DNS zone. In this case, a request done to ``sub.example.com`` must correctly determine that the zone name is
+For second-level domains (like ``example.com``), this is easy. For higher-level domains, it is not easy.
+For example, the ``example.com`` DNS zone can delegate the subdomain ``sub.example.com`` to
+another DNS zone. In this case, for a request on ``sub.example.com``, Lexicon must find that the zone name is
 ``sub.example.com`` and not ``example.com``.
 
-Lexicon provides two ways to deal with this situation.
+Lexicon gives two ways to solve this problem.
 
-TLDextract & ``--delegate``
-'''''''''''''''''''''''''''
+TLDextract & ``--delegated``
+''''''''''''''''''''''''''''
 
-By default the tldextract_ library is used by Lexicon to guess the actual zone name from well known top-level
-domains (aka TLDs). This works well for second-level domains, like guessing that zone name for ``www.domain.net``
-is ``domain.net``.
+By default, Lexicon uses the tldextract_ library to guess the actual zone name from the known top-level
+domains (TLDs). This works well for second-level domains. For example, it guesses that the zone name of
+``www.domain.net`` is ``domain.net``.
 
-Lexicon stores ``tldextract`` cache by default in ``~/.lexicon_tld_set`` where ``~`` is the current user's home
-directory. You can change this path using the ``TLDEXTRACT_CACHE_PATH`` environment variable.
+By default, Lexicon keeps the ``tldextract`` cache in ``~/.lexicon_tld_set``. ``~`` is the home directory of the
+current user. To change this path, use the ``TLDEXTRACT_CACHE_PATH`` environment variable.
 
-For instance, to store ``tldextract`` cache in ``/my/path/to/tld_cache``, you can invoke Lexicon
+For example, to keep the ``tldextract`` cache in ``/my/path/to/tld_cache``, run Lexicon
 like this from a Linux shell:
 
 .. code-block:: bash
@@ -176,53 +177,54 @@ like this from a Linux shell:
 
 .. _tldextract: https://pypi.org/project/tldextract/
 
-For higher-level domains, like ``sub.domain.net`` defined to a specific DNS zone, Lexicon would improperly guess that
-the zone name is ``domain.net``. To instruct Lexicon here, please use the ``--delegated`` flag with the actual zone name.
+Some higher-level domains have their own DNS zone, for example ``sub.domain.net``. For these domains, Lexicon
+guesses incorrectly that the zone name is ``domain.net``. To give the correct zone name to Lexicon, use the
+``--delegated`` flag with the actual zone name.
 
-For instance:
+For example:
 
 .. code-block:: bash
 
-    # Create the TXT entry "bar" on FQDN "foo.sub.domain.net" in DNS zone of domain "sub.domain.net"
+    # Create the TXT record "bar" on FQDN "foo.sub.domain.net" in the DNS zone of domain "sub.domain.net"
     lexicon --delegated=sub.domain.net cloudflare create sub.domain.net TXT --name=foo --content=bar
 
 Use of ``--resolve-zone-name``
 ''''''''''''''''''''''''''''''
 
-A more modern approach introduced with Lexicon 3.17.0 is to leverage ``dnspython`` capacities to lookup on the DNS
-servers what is the actual zone name of a given domain. In this case ``tldextract`` is not used.
+Lexicon 3.17.0 added a more recent method. Lexicon uses ``dnspython`` to ask the DNS servers for the actual
+zone name of a domain. With this method, Lexicon does not use ``tldextract``.
 
-In the example given to the previous section, Lexicon will then be able to directly guess that the zone name is
+With the example of the previous section, Lexicon then finds directly that the zone name is
 ``sub.domain.net`` and not ``domain.net``.
 
-This option is disabled by default. To activate it, you can pass the flag ``--resolve-zone-name`` to Lexicon.
+This option is off by default. To turn it on, give the ``--resolve-zone-name`` flag to Lexicon.
 
-For instance:
+For example:
 
 .. code-block:: bash
 
-    # Create the TXT entry "bar" on FQDN "foo.sub.domain.net" in DNS zone of domain "sub.domain.net"
+    # Create the TXT record "bar" on FQDN "foo.sub.domain.net" in the DNS zone of domain "sub.domain.net"
     lexicon --resolve-zone-name cloudflare create sub.domain.net TXT --name=foo --content=bar
 
-In most cases, the ``--delegated`` flag is not needed. However you can still use it if needed to override the
-resolved zone name.
+In most cases, you do not need the ``--delegated`` flag. But you can use it to replace the
+zone name that Lexicon found.
 
 Integration
 ===========
 
-Lexicon can be integrated with various tools and process to help handling DNS records.
+You can use Lexicon with other tools and processes to manage DNS records.
 
 Let's Encrypt instructions
 --------------------------
 
-Lexicon has an example `dehydrated hook file`_ that you can use for any supported provider.
-All you need to do is set the PROVIDER env variable.
+Lexicon has an example `dehydrated hook file`_ that you can use for all supported providers.
+To use it, set the PROVIDER environment variable.
 
 .. code-block:: bash
 
     PROVIDER=cloudflare dehydrated --cron --hook dehydrated.default.sh --challenge dns-01
 
-Lexicon can also be used with Certbot_ and the included `Certbot hook file`_ (requires configuration).
+You can also use Lexicon with Certbot_ and the included `Certbot hook file`_. This file needs configuration.
 
 .. _dehydrated hook file: examples/dehydrated.default.sh
 .. _Certbot: https://certbot.eff.org/
@@ -231,4 +233,4 @@ Lexicon can also be used with Certbot_ and the included `Certbot hook file`_ (re
 Docker
 ------
 
-There is an included example Dockerfile that can be used to automatically generate certificates for your website.
+Lexicon includes an example Dockerfile. You can use it to generate certificates for your website automatically.

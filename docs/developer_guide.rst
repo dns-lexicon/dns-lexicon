@@ -2,58 +2,59 @@
 Developer guide
 ===============
 
-Thanks! There are tons of different DNS services, and unfortunately a large portion of them require
-paid accounts, which makes it hard for us to develop ``lexicon`` providers on our own. We want to keep
-it as easy as possible to contribute to ``lexicon``, so that you can automate your favorite DNS service.
-There are a few guidelines that we need contributors to follow so that we can keep on top of things.
+Thank you for your help! There are many DNS services, and many of them require paid accounts.
+Thus, it is hard for the Lexicon team to develop all ``lexicon`` providers alone.
+We want to make contributions to ``lexicon`` as easy as possible, so that you can automate
+your favorite DNS service. Contributors must follow the guidelines below, so that we can
+control the project.
 
-Setup a development environment
-===============================
+Prepare a development environment
+=================================
 
-Fork, then clone the repo:
+1. Fork the repository. Then clone your fork:
 
-.. code-block:: bash
+   .. code-block:: bash
 
-    git clone git@github.com:your-username/lexicon.git
+       git clone git@github.com:your-username/dns-lexicon.git
 
-Install UV if you not have it already:
+2. Install UV if it is not installed:
 
-.. code-block:: bash
+   .. code-block:: bash
 
-    # On Linux / WSL2
-    curl -LsSf https://astral.sh/uv/install.sh | sh
+       # On Linux / WSL2
+       curl -LsSf https://astral.sh/uv/install.sh | sh
 
-.. code-block:: powershell
+   .. code-block:: powershell
 
-    # On Windows (powershell)
-    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+       # On Windows (powershell)
+       powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
-Configure the virtual environment with full providers support:
+3. Configure the virtual environment with the dependencies of all providers:
 
-.. code-block:: bash
+   .. code-block:: bash
 
-    cd lexicon
-    uv sync --extra full
+       cd dns-lexicon
+       uv sync --extra full
 
-Activate the virtual environment
+4. Activate the virtual environment:
 
-.. code-block:: bash
+   .. code-block:: bash
 
-    # On Linux / WSL2
-    source .venv/bin/activate
+       # On Linux / WSL2
+       source .venv/bin/activate
 
-.. code-block:: powershell
+   .. code-block:: powershell
 
-    # On Windows (powershell)
-    ./.venv/Scripts/activate
+       # On Windows (powershell)
+       ./.venv/Scripts/activate
 
-Make sure all tests pass:
+5. Make sure that all tests pass:
 
-.. code-block:: bash
+   .. code-block:: bash
 
-    uvx --with tox-uv tox
+       uvx --with tox-uv tox
 
-You can test a specific provider using:
+To test one provider, use this command:
 
 .. code-block:: bash
 
@@ -61,32 +62,32 @@ You can test a specific provider using:
 
 .. note::
 
-    Please note that by default, tests are replayed from recordings located in
-    ``tests/fixtures/cassettes``, not against the real DNS provider APIs.
+    By default, the tests replay the recordings in ``tests/fixtures/cassettes``.
+    They do not send requests to the real DNS provider APIs.
 
 Changelog
 =========
 
 Do not edit ``CHANGELOG.md`` directly. Instead, add a fragment file to the ``changelog.d``
-directory, named ``<MR number>.<type>.md`` with type one of ``added``, ``modified``,
-``fixed``, ``deprecated`` or ``removed``. See ``changelog.d/README.md`` for details.
-Fragments are compiled into ``CHANGELOG.md`` at release time.
+directory. Use the name ``<MR number>.<type>.md``. The type is one of ``added``, ``modified``,
+``fixed``, ``deprecated`` or ``removed``. For more data, see ``changelog.d/README.md``.
+At release time, a script compiles the fragments into ``CHANGELOG.md``.
 
-Adding a new DNS provider
-=========================
+Add a new DNS provider
+======================
 
-Now that you have a working development environment, let's add a new provider.
-Internally lexicon does a bit of magic to wire everything together, so you need to create
-the following Python module where all the code for your provider will settle.
+When your development environment is ready, you can add a new provider.
+Lexicon connects the providers automatically. For this, you must create this Python module
+for all the code of your provider:
 
- - ``src/lexicon/providers/foo.py``
+ - ``src/lexicon/_private/providers/foo.py``
 
-Where ``foo`` should be replaced with the name of the DNS service in lowercase
-and without spaces or special characters (eg. ``cloudflare``).
+Replace ``foo`` with the name of the DNS service, in lowercase,
+without spaces or special characters (for example, ``cloudflare``).
 
-Your provider module **must** contain a class named ``Provider`` inheriting from the Provider_
-interface (defined in ``interfaces.py`` file). This class **must** implements the following abstract
-methods defined by the interface:
+Your provider module **must** contain a class with the name ``Provider``. This class must inherit
+from the Provider_ interface (defined in the ``interfaces.py`` file). This class **must** implement
+these abstract methods of the interface:
 
   - ``authenticate``
   - ``create_record``
@@ -96,23 +97,23 @@ methods defined by the interface:
   - ``get_ns_domains`` (static method)
   - ``configure_parser`` (static method)
 
-Additionally you should implement the following optional method if you plan to do
-HTTP requests to the provider API:
+If your provider sends HTTP requests to the provider API, you should also implement
+this optional method:
 
   - ``_request``
 
-You should review the "Provider conventions" section of the `technical workbook`_ to ensure
-that ``_authenticate`` and ``*_record(s)`` methods follow the proper behavior and API contracts.
+Read the "Provider conventions" section of the `technical workbook`_. Make sure that
+the ``authenticate`` and ``*_record(s)`` methods follow the correct behavior and API contracts.
 
-The static method ``get_ns_domains`` returns the list of domains (not the FQDNs) of the nameservers used by
-the DNS provider. For instance, Google Cloud DNS uses nameservers with FQDNs like
-``ns-cloud-c1.googledomains.com``, so ``get_ns_domains`` will return ``['googledomains.com']``
-in this case. Items can also be compiled regular expressions, matched against the nameserver domains.
+The static method ``get_ns_domains`` returns the list of domains (not the FQDNs) of the nameservers
+of the DNS provider. For example, Google Cloud DNS uses nameservers with FQDNs like
+``ns-cloud-c1.googledomains.com``. Thus, ``get_ns_domains`` returns ``['googledomains.com']``.
+Items can also be compiled regular expressions. Lexicon matches them against the nameserver domains.
 
-The static method ``configure_parser`` is called to add the provider specific commandline arguments.
-For instance, if you define two cli arguments: ``--auth-username`` and ``--auth-token``, those
-values will be available to your provider via ``self._get_provider_option('auth_username')``
-or ``self._get_provider_option('auth_token')`` respectively.
+Lexicon calls the static method ``configure_parser`` to add the provider-specific command-line arguments.
+For example, if you define the two CLI arguments ``--auth-username`` and ``--auth-token``, your
+provider gets their values with ``self._get_provider_option('auth_username')``
+and ``self._get_provider_option('auth_token')``.
 
 Use ``self._get_lexicon_ttl()`` to read the TTL that the user requested:
 
@@ -128,16 +129,17 @@ Use ``self._get_lexicon_ttl()`` to read the TTL that the user requested:
 
 .. note::
 
-    Several important notes:
+    Important notes:
 
-    - ``lexicon`` is designed to work with multiple versions of python. That means
-      your code will be tested against python 3.8 and 3.11 on Windows, Linux and Mac OS X.
-    - any provider specific dependencies need a particular configuration in the ``pyproject.toml``
-      file:
+    - ``lexicon`` works with many versions of Python. Thus, the CI tests your code
+      with Python 3.11 and 3.15 on Windows, Linux and macOS.
+    - If your provider has specific dependencies, you must configure them in the ``pyproject.toml``
+      file.
 
-    Under the ``[project.optional-dependencies]`` block: 
-    - create a new extra group for you provider with the list of its optional dependencies,
-    - also add these optional dependencies to the extra group ``full``.
+    In the ``[project.optional-dependencies]`` block:
+
+    - create a new extra group for your provider, with the list of its optional dependencies.
+    - add the same optional dependencies to the extra group ``full``.
 
     .. code-block:: toml
 
@@ -148,17 +150,17 @@ Use ``self._get_lexicon_ttl()`` to read the TTL that the user requested:
         ]
 
 .. _Provider: https://github.com/dns-lexicon/dns-lexicon/blob/main/src/lexicon/interfaces.py
-.. _cloudflare.py: https://github.com/dns-lexicon/dns-lexicon/blob/main/src/lexicon/providers/cloudflare.py
+.. _cloudflare.py: https://github.com/dns-lexicon/dns-lexicon/blob/main/src/lexicon/_private/providers/cloudflare.py
 .. _technical workbook: ./technical_workbook.html
 
-Testing your provider
-=====================
+Test your provider
+==================
 
 Static code analysis
 --------------------
 
-The project codebase is checked by a linter (flake8) and against types declaration (mypy). Both
-analysis must pass. You can run them with the following command:
+A linter (ruff) and a type checker (mypy) analyze the project code. Both
+analyses must pass. To run them, use these commands:
 
 .. code-block:: bash
 
@@ -168,34 +170,33 @@ analysis must pass. You can run them with the following command:
 Test against the live API
 -------------------------
 
-First let's validate that your provider shows up in the CLI.
+First, check that your provider is available in the CLI:
 
 .. code-block:: bash
 
     lexicon foo --help
 
-If everything worked correctly, you should get a help page that's specific
-to your provider, including your custom optional arguments.
+If all is correct, you get a help page that is specific
+to your provider. This page includes your custom optional arguments.
 
-Now you can run some manual commands against your provider to verify that
-everything works as you expect.
+Then, run some manual commands against your provider. Check that
+all operations work as you expect:
 
 .. code-block:: bash
 
     lexicon foo list example.com TXT
     lexicon foo create example.com TXT --name demo --content "fake content"
 
-Once you're satisfied that your provider is working correctly, we'll run the
-integration test suite against it, and verify that your provider responds the
-same as all other ``lexicon`` providers. ``lexicon`` uses ``vcrpy`` to make recordings
-of actual HTTP requests against your DNS service's API, and then reuses those
-recordings during testing.
+When your provider works correctly, run the integration test suite against it.
+This suite checks that your provider gives the same responses as all other ``lexicon`` providers.
+``lexicon`` uses ``vcrpy`` to record the actual HTTP requests to the API of your DNS service.
+The tests then use these recordings again.
 
-The only thing you need to do is create the following file:
+To do this, create this file:
 
  - ``tests/providers/test_foo.py``
 
-Then you'll need to populate it with the following template:
+Then, put this template in the file:
 
 .. code-block:: python
 
@@ -225,37 +226,36 @@ Then you'll need to populate it with the following template:
             to filter the provider response."""
             return response
 
-Make sure to replace any instance of ``foo`` or ``Foo`` with your provider name.
-``domain`` should be a real domain registered with your provider (some providers
-have a sandbox/test environment which doesn't require you to validate ownership).
+Replace all instances of ``foo`` or ``Foo`` with the name of your provider.
+``domain`` should be a real domain that you registered with your provider. Some providers
+have a sandbox or test environment that does not require you to prove that you own the domain.
 
-The ``_filter_*`` methods ensure that your credentials are not included in the
-``vcrpy`` recordings that are created. You can take a look at recordings for other
-providers, they are stored in the `tests/fixtures/cassettes/`_ sub-folders.
+The ``_filter_*`` methods remove your credentials from the
+``vcrpy`` recordings. For examples, see the recordings of other
+providers in the `tests/fixtures/cassettes/`_ subfolders.
 
-Then you'll need to setup your environment variables for testing. Unlike running
-``lexicon`` via the CLI, the test suite cannot take user input, so we'll need to provide
-any CLI arguments containing secrets (like ``--auth-*``) using environmental variables
-prefixed with ``LEXICON_FOO_``.
+Then, set the environment variables for the tests. The CLI can ask for user input, but
+the test suite cannot. Thus, give all CLI arguments that contain secrets (like ``--auth-*``)
+with environment variables that have the prefix ``LEXICON_FOO_``.
 
-For instance, if you had a ``--auth-token`` CLI argument, you can populate it
-using the ``LEXICON_FOO_AUTH_TOKEN`` environmental variable.
+For example, if your provider has a ``--auth-token`` CLI argument, set its value
+with the ``LEXICON_FOO_AUTH_TOKEN`` environment variable.
 
-Notice also that you should pass any required non-secrets arguments programmatically using the
-``_test_parameters_override()`` method. See `test_powerdns.py`_ for an example.
+Also, give all required arguments that are not secrets in the code, with the
+``_test_parameters_overrides()`` method. For an example, see `test_powerdns.py`_.
 
 .. _tests/fixtures/cassettes/: https://github.com/dns-lexicon/dns-lexicon/tree/main/tests/fixtures/cassettes
-.. _test_powerdns.py: https://github.com/dns-lexicon/dns-lexicon/blob/5ee4d16f9d6206e212c2197f2e53a1db248f5eb9/lexicon/tests/providers/test_powerdns.py#L19
+.. _test_powerdns.py: https://github.com/dns-lexicon/dns-lexicon/blob/main/tests/providers/test_powerdns.py
 
-Add new tests recordings
-------------------------
+Add new test recordings
+-----------------------
 
-Now you need to run the ``py.test`` suite again, but in a different mode: the live tests mode.
-In default test mode, tests are replayed from existing recordings. In live mode, tests are executed
-against the real DNS provider API, and recordings will automatically be generated for your provider.
+Now, run the ``pytest`` suite again in a different mode: the live test mode.
+In the default test mode, the tests replay the existing recordings. In the live mode, the tests send
+requests to the real DNS provider API, and pytest generates the recordings for your provider automatically.
 
-To execute the ``py.test`` suite using the live tests mode, execute py.test with the environment
-variable ``LEXICON_LIVE_TESTS`` set to ``true`` like below:
+To run the ``pytest`` suite in the live test mode, set the environment
+variable ``LEXICON_LIVE_TESTS`` to ``true``:
 
 .. code-block:: bash
 
@@ -263,33 +263,36 @@ variable ``LEXICON_LIVE_TESTS`` set to ``true`` like below:
 
 .. note::
 
-    Like during the previous section, you will need to feed the relevant authentication parameters
-    as environment variables to the shell running the integration tests.
+    As in the previous section, give the necessary authentication parameters
+    as environment variables to the shell that runs the integration tests.
 
-If any of the integration tests fail on your provider, you'll need to delete the recordings that
-were created, make your changes and then try again.
+If one or more integration tests fail on your provider, do these steps:
+
+#. Remove the recordings that the tests created.
+#. Correct your code.
+#. Run the tests again.
 
 .. code-block:: bash
 
     rm -rf tests/fixtures/cassettes/foo/IntegrationTests
 
-Once all your tests pass, you'll want to double check that there is no sensitive data in the
-``tests/fixtures/cassettes/foo/IntegrationTests`` folder, and then ``git add`` the whole folder.
+When all your tests pass, make sure that the ``tests/fixtures/cassettes/foo/IntegrationTests``
+folder contains no sensitive data. Then, ``git add`` the full folder.
 
 .. code-block:: bash
 
     git add tests/fixtures/cassettes/foo/IntegrationTests
 
-Finally, push your changes to your Github fork, and open a PR.
+Finally, push your changes to your GitHub fork, and open a PR.
 
-Skipping some tests
--------------------
+Skip some tests
+---------------
 
-Neither of the snippets below should be used unless necessary. They are only included
-in the interest of documentation.
+Do not use the snippets below unless it is necessary. This guide shows them
+only to make the documentation complete.
 
 In your ``tests/providers/test_foo.py`` file, you can use ``@pytest.mark.skip`` to skip
-any individual test that does not apply (and will never pass)
+a test that does not apply to your provider (and that can never pass):
 
 .. code-block:: python
 
@@ -297,13 +300,13 @@ any individual test that does not apply (and will never pass)
     def test_provider_when_calling_list_records_after_setting_ttl(self):
         return
 
-You can also skip the extended tests suite by inheriting your provider test class from ``IntegrationTestsV1``
-instead of ``IntegrationTestsV2``:
+You can also skip the extended test suite. To do this, make your provider test class inherit
+from ``IntegrationTestsV1`` instead of ``IntegrationTestsV2``:
 
 .. code-block:: python
 
     from integration_tests import IntegrationTestsV1
-    
+
     class TestFooProvider(IntegrationTestsV1):
         """Integration tests for Foo provider"""
 
@@ -312,8 +315,8 @@ instead of ``IntegrationTestsV2``:
 CODEOWNERS file
 ===============
 
-Finally you should add yourself to the `CODEOWNERS file`_, in the root of the repo.
-It's my way of keeping track of who to ping when I need updated recordings as the
-test suites expand & change.
+Finally, add your name to the `CODEOWNERS file`_ in the root of the repository.
+The maintainer uses this file to find whom to contact when the test suites change
+and a provider needs new recordings.
 
-.. _CODEOWNERS file: https://github.com/dns-lexicon/dns-lexicon/blob/master/CODEOWNERS
+.. _CODEOWNERS file: https://github.com/dns-lexicon/dns-lexicon/blob/main/CODEOWNERS

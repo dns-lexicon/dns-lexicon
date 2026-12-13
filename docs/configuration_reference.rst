@@ -10,22 +10,22 @@ Providers options
 Passing provider options to Lexicon
 ===================================
 
-There are three ways to pass a provider option to Lexicon (we suppose here that the
-provider option is named ``auth_token``):
+You can give a provider option to Lexicon in three ways. The examples below use a
+provider option with the name ``auth_token``.
 
-* by **CLI flag**: set the flag ``--auth-token`` to Lexicon while invoking it, for instance:
+#. With a **CLI flag**: give the flag ``--auth-token`` to Lexicon when you run it. For example:
 
   .. code-block:: bash
 
         $ lexicon cloudflare create domain.net TXT --name foo --content bar --auth-token YOUR_TOKEN
 
-* by **environment variable**: set the environment variable ``LEXICON_CLOUDFLARE_AUTH_TOKEN``, for instance:
+#. With an **environment variable**: set the environment variable ``LEXICON_CLOUDFLARE_AUTH_TOKEN``. For example:
 
   .. code-block:: bash
 
         $ LEXICON_CLOUDFLARE_AUTH_TOKEN=YOUR_TOKEN lexicon cloudflare create domain.net TXT --name foo --content bar
 
-* by **configuration file**: construct a configuration file containing the provider options, for instance:
+#. With a **configuration file**: write a configuration file that contains the provider options. For example:
 
   .. code-block:: bash
 
@@ -36,11 +36,13 @@ provider option is named ``auth_token``):
 
   .. note::
 
-        Lexicon will look for two types of configuration files in the provided path to ``--config-dir``
-        (current workdir by default): a general configuration file named ``lexicon.yml`` and a provider-specific
-        configuration file named ``lexicon_[PROVIDER_NAME].yml``.
+        Lexicon looks for two types of configuration files in the ``--config-dir`` directory.
+        By default, this is the current working directory. The two types are:
 
-        For a general configuration file, provider options need be set under a key named after the provider:
+        * a general configuration file with the name ``lexicon.yml``.
+        * a provider-specific configuration file with the name ``lexicon_[PROVIDER_NAME].yml``.
+
+        In a general configuration file, set the provider options under a key with the name of the provider:
 
         .. code-block:: yaml
 
@@ -48,7 +50,7 @@ provider option is named ``auth_token``):
             cloudflare:
               auth_token: YOUR_TOKEN
 
-        For a provider-specific configuration file, provider options need to be set at the root:
+        In a provider-specific configuration file, set the provider options at the root:
 
         .. code-block:: yaml
 
@@ -58,9 +60,10 @@ provider option is named ``auth_token``):
 Passing general options to Lexicon
 ==================================
 
-General options are options not specific to a provider, like ``delegated``. They can be passed like
-the provider options (by CLI, by environment variable or by configuration file). Please note that for
-configuration file, options will be set at the root, and cannot be set in provider-specific configuration files.
+General options are options that are not specific to a provider, like ``delegated``. You can give them
+in the same ways as the provider options: CLI flag, environment variable or configuration file.
+In a configuration file, set general options at the root of the general configuration file.
+You cannot set them in provider-specific configuration files.
 
 .. code-block:: yaml
 
@@ -72,19 +75,20 @@ configuration file, options will be set at the root, and cannot be set in provid
 The ``auto`` provider
 =====================
 
-The ``auto`` provider is a special provider. It resolves dynamically the actual provider to use based on the
-domain provided to Lexicon. To do so, it resolves the nameservers that serve the DNS zone for this domain,
-and find the relevant DNS provider based on an internal map that associates each DNS provider to its known
-nameservers.
+The ``auto`` provider is a special provider. It finds the actual provider at run time, from the domain
+that you give to Lexicon. To do this, it does these steps:
 
-Basically if ``domain.net`` is served by CloudFlare, and a TXT entry needs to be inserted in this domain,
-you can use the following command:
+#. It resolves the nameservers of the DNS zone of this domain.
+#. It finds the related DNS provider in an internal map. This map links each DNS provider to its known nameservers.
+
+For example, if CloudFlare serves ``domain.net``, you can use this command to add a TXT record
+in this domain:
 
 .. code-block:: bash
 
     lexicon auto create domain.net TXT --name foo --content bar
 
-The options specific to the actual provider that will be used still need to be set, by CLI flags, environment
-variables or configuration files. However for CLI, each option name will be prefixed with ``[ACTUAL_PROVIDER]-``
-when passed to ``auto``. For instance, the ``auth_token`` option for ``cloudflare`` will be passed
-using ``--cloudflare-auth-token``.
+You must still set the options of the actual provider, with CLI flags, environment
+variables or configuration files. But on the CLI, when you give an option to ``auto``, add the prefix
+``[ACTUAL_PROVIDER]-`` to the option name. For example, give the ``auth_token`` option of ``cloudflare``
+with ``--cloudflare-auth-token``.

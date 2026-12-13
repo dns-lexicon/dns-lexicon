@@ -5,24 +5,25 @@ Technical workbook
 Provider conventions
 ====================
 
-The conventions described in this section must be followed by any provider implementation.
+All provider implementations must follow the conventions in this section.
 
 Contract of a Lexicon record
 ----------------------------
 
-A Lexicon record is the internal representation of a DNS entry fetched or pushed to a DNS provider API.
-These records are JSON objects that **must** follows the given contract.
+A Lexicon record is the internal representation of a DNS record that a provider gets from a DNS provider API
+or sends to it. These records are JSON objects. They **must** follow the contract below.
 
 Required fields
 ~~~~~~~~~~~~~~~
 
--  **name** Clients should provide FQDN. Providers should handle both
-   FQDN and relative names.
--  **ttl** Reasonable default is 6 hours since it’s supported by most
-   services. Any service that does not support this must be explicitly
-   mentioned somewhere.
--  **record** All provider/API records must be translated to the
-   following format:
+-  **name** Clients should give an FQDN. Providers should accept both
+   FQDNs and relative names.
+-  **ttl** Use a reasonable default if the client does not give a TTL.
+   The default of Lexicon is ``Provider.DEFAULT_TTL`` (3600 seconds).
+   To read the TTL, use ``self._get_lexicon_ttl()``.
+   If a service does not support this default, document this explicitly.
+-  **record** Convert all provider/API records to the
+   format below.
 
 Example of a Lexicon record
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -45,77 +46,77 @@ Example of a Lexicon record
 DNS operations
 --------------
 
-A Lexicon provider will have to make operations against a DNS provider API.
-Here are the 5 possible operations, and the behavior each operation **must** follow.
+A Lexicon provider does operations against a DNS provider API.
+There are 5 possible operations. Each operation **must** follow the behavior below.
 
 authenticate
 ~~~~~~~~~~~~
 
-- **Normal Behavior** Execute all required operations to authenticate against the provider API, then
-  retrieves the identifier of the domain and assign it to the ``self.domain_id`` property of the
+- **Normal Behavior** Do all the operations that are necessary to authenticate against the provider API.
+  Then, get the identifier of the domain. Assign it to the ``self.domain_id`` property of the
   ``Provider`` instance.
-- **Authentication failure** In case of authentication failure, the method **must** raise a
-  ``lexicon.exceptions.AuthenticationError`` exception and break the flow.
+- **Authentication failure** If the authentication fails, the method **must** raise a
+  ``lexicon.exceptions.AuthenticationError`` exception and stop the flow.
 
 create_record
 ~~~~~~~~~~~~~
 
--  **Normal Behavior** Create a new DNS record. Return a boolean
-   ``True`` if successful.
--  **If Record Already Exists** Do nothing. **DO NOT** throw exception.
--  **TTL** If not specified or set to ``0``, use reasonable default.
--  **Record Sets** If service supports record sets, create new record
-   set or append value to existing record set as required.
+-  **Normal Behavior** Create a new DNS record. Return the boolean
+   ``True`` if the operation is successful.
+-  **If Record Already Exists** Do nothing. **DO NOT** raise an exception.
+-  **TTL** If the TTL is not specified or is ``0``, use a reasonable default.
+-  **Record Sets** If the service supports record sets, create a new record
+   set or add the value to the existing record set, as necessary.
 
-list_record
-~~~~~~~~~~~
+list_records
+~~~~~~~~~~~~
 
--  **Normal Behaviour** List all records. If filters are provided, send
-   to the API if possible, else apply filter locally. Return value
+-  **Normal Behavior** List all records. If the client gives filters, send them
+   to the API if possible. If not possible, apply the filters locally. The return value
    should be a list of records.
--  **Record Sets** Ungroup record sets into individual records. Eg: If a
-   record set contains 3 values, provider ungroup them into 3 different
+-  **Record Sets** Split each record set into individual records. For example, if a
+   record set contains 3 values, the provider returns 3 different
    records.
--  **Linked Records** For services that support some form of linked
-   record, do not resolve, treat as CNAME.
+-  **Linked Records** If the service supports a type of linked
+   record, do not resolve it. Use it as a CNAME.
 
 update_record
 ~~~~~~~~~~~~~
 
--  **Normal Behaviour** Update a record. Record to be updated can be
-   specified by providing id OR name, type and content. Return a boolean
-   ``True`` if successful.
--  **Record Sets** If matched record is part of a record set, only
-   update the record that matches. Update the record set so that records
-   other than the matched one are unmodified.
+-  **Normal Behavior** Update a record. To identify the record to update, the client gives
+   the id, OR the name, type and content. Return the boolean
+   ``True`` if the operation is successful.
+-  **Record Sets** If the matched record is part of a record set, update only
+   the matched record. Update the record set so that the other records
+   do not change.
 -  **TTL**
 
-   -  If not specified, do not modify ttl.
-   -  If set to ``0``, reset to reasonable default.
+   -  If the TTL is not specified, do not change the TTL.
+   -  If the TTL is ``0``, reset it to a reasonable default.
 
 -  **No Match** Throw exception?
 
 delete_record
 ~~~~~~~~~~~~~
 
--  **Normal Behaviour** Remove a record. Record to be deleted can be
-   specified by providing id OR name, type and content. Return a boolean
-   ``True`` if successful.
+-  **Normal Behavior** Remove a record. To identify the record to delete, the client gives
+   the id, OR the name, type and content. Return the boolean
+   ``True`` if the operation is successful.
 -  **Record sets** Remove only the record that matches all the filters.
 
-   -  If content is not specified, remove the record set.
-   -  If length of record set becomes 0 after removing record, remove
+   -  If the content is not specified, remove the record set.
+   -  If the record set is empty after the removal, remove
       the record set.
-   -  Otherwise, remove only the value that matches and leave other
-      records as-is.
+   -  If not, remove only the value that matches. Do not change the other
+      records.
 
--  **No Match** Do nothing. **DO NOT** throw exception
+-  **No Match** Do nothing. **DO NOT** raise an exception.
 
 Code documentation
 ==================
 
-This section describes the public API of Lexicon code (classes, methods, functions) useful
-to implement a new provider, or to interface Lexicon as a library to another project.
+This section describes the public API of the Lexicon code (classes, methods and functions).
+Use this API to implement a new provider, or to use Lexicon as a library in another project.
 
 Module `lexicon.client`
 -----------------------
