@@ -29,6 +29,10 @@ class Provider(ABC):
     priority
     identifier
 
+    The config does not contain a default value for the ttl option. Providers must
+    read the TTL with _get_lexicon_ttl(). This method returns DEFAULT_TTL if the user
+    did not specify a TTL, unless the caller sets use_default to False.
+
     The provider_env_cli_options will also contain any Provider specific options:
 
     auth_username
@@ -57,9 +61,6 @@ class Provider(ABC):
         else:
             self.config = config
 
-        # Default ttl
-        self.config.with_dict({"ttl": 3600})
-
         self.provider_name = self.config.resolve(
             "lexicon:provider_name"
         ) or self.config.resolve("lexicon:provider")
@@ -72,6 +73,9 @@ class Provider(ABC):
             raise ValueError(
                 f"{rtype} records are not supported by {self.provider_name}"
             )
+
+    # Lexicon uses this TTL if the user did not specify a TTL. See _get_lexicon_ttl().
+    DEFAULT_TTL: ClassVar[int] = 3600
 
     # The record types that the provider takes.  A provider overrides it in its
     # own class, `None` means the provider takes any type.
@@ -273,6 +277,22 @@ class Provider(ABC):
 
     def _get_lexicon_option(self, option: str) -> str | None:
         return self.config.resolve(f"lexicon:{option}")
+
+    def _get_lexicon_ttl(self, use_default: bool = True) -> int | str | None:
+        """
+        Return the TTL requested by the user.
+
+        If the user did not specify a TTL, return ``DEFAULT_TTL`` if ``use_default``
+        is True. Return ``None`` if ``use_default`` is False.
+
+        Use ``use_default=False`` in an update operation if the provider API keeps
+        the current TTL of a record when the request does not contain a TTL.
+        Thus, the operation does not reset the TTL to the default value.
+        """
+        ttl = self._get_lexicon_option("ttl")
+        if ttl is None and use_default:
+            return self.DEFAULT_TTL
+        return ttl
 
     def _get_provider_option(self, option: str) -> str | None:
         return self.config.resolve(f"lexicon:{self.provider_name}:{option}")

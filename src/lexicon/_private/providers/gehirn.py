@@ -84,7 +84,7 @@ class Provider(BaseProvider):
                 "type": rtype,
                 "name": name,
                 "enable_alias": False,
-                "ttl": self._get_lexicon_option("ttl"),
+                "ttl": self._get_lexicon_ttl(),
                 "records": [],
             }
         else:
@@ -146,7 +146,7 @@ class Provider(BaseProvider):
                 "type": rtype,
                 "name": name,
                 "enable_alias": False,
-                "ttl": self._get_lexicon_option("ttl"),
+                "ttl": self._get_lexicon_ttl(),
                 "records": [self._parse_content(rtype, content)],
             }
 
@@ -173,7 +173,7 @@ class Provider(BaseProvider):
                 record["type"] = rtype
             if name:
                 record["name"] = name
-            record["ttl"] = self._get_lexicon_option("ttl")
+            record["ttl"] = self._get_lexicon_ttl()
             if content:
                 record["records"] = [self._parse_content(record["type"], content)]
 

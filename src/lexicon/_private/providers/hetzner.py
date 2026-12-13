@@ -111,8 +111,8 @@ class HetznerDns(BaseProvider):
             "value": content,
             "zone_id": self.domain_id,
         }
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         records = self.list_records(rtype=rtype, name=name, content=content)
         if len(records) >= 1:
@@ -154,8 +154,8 @@ class HetznerDns(BaseProvider):
             "value": content,
             "zone_id": self.domain_id,
         }
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
         update_identifier = identifier
         if update_identifier is None:
             records = self.list_records(rtype, name)
@@ -346,9 +346,9 @@ class HetznerCloud(BaseProvider):
         if not self._wait_for_action(action):
             return False
 
-        # verify the ttl is correctly set
-        ttl = self._get_ttl()
-        if ttl and records[0]["ttl"] is not ttl:
+        # set_records keeps the current TTL. Change the TTL only if the user specified it.
+        ttl = self._get_ttl(use_default=False)
+        if ttl and records[0]["ttl"] != ttl:
             return self._wait_for_action(
                 self._post(
                     f"{self._rrset_url(name, rtype)}/actions/change_ttl", {"ttl": ttl}
@@ -443,8 +443,8 @@ class HetznerCloud(BaseProvider):
             else:
                 raise LexiconError(err) from err
 
-    def _get_ttl(self) -> int | None:
-        ttl_str = self._get_lexicon_option("ttl")
+    def _get_ttl(self, use_default: bool = True) -> int | None:
+        ttl_str = self._get_lexicon_ttl(use_default=use_default)
         if not ttl_str:
             return None
         ttl = int(ttl_str)

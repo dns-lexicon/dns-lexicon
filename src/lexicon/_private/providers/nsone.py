@@ -75,7 +75,7 @@ class Provider(BaseProvider):
             record = {
                 "type": rtype,
                 "domain": name,
-                "ttl": self._get_lexicon_option("ttl"),
+                "ttl": self._get_lexicon_ttl(),
                 "zone": self.domain_id,
                 "answers": [{"answer": [content]}],
             }
@@ -186,6 +186,10 @@ class Provider(BaseProvider):
             # the identifier hasnt changed, or type and name are both unspecified,
             # only update the content.
             data["answers"] = [{"answer": [content]}]
+            # Send the TTL only if the user specified it. If not, the API keeps the current TTL.
+            ttl = self._get_lexicon_ttl(use_default=False)
+            if ttl:
+                data["ttl"] = ttl
             self._post(f"/zones/{identifier}", data)
 
         else:

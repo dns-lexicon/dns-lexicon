@@ -103,8 +103,8 @@ class Provider(BaseProvider):
             "record_value": content if rtype != "TXT" else f'"{content}"',
         }
 
-        if self._get_lexicon_option("ttl"):
-            record["record_ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["record_ttl"] = self._get_lexicon_ttl()
 
         result = self._post(f"/domains/{self.domain}/records", query_params=record)
 
@@ -137,14 +137,12 @@ class Provider(BaseProvider):
             )
 
         record = records_to_update[0]
+        # Keep the current TTL of the record if the user did not specify a TTL
+        ttl = self._get_lexicon_ttl(use_default=False)
         update = {
             "record_type": rtype if rtype else record["type"],
             "record_name": self._full_name(name) if name else record["name"],
-            "record_ttl": (
-                self._get_lexicon_option("ttl")
-                if self._get_lexicon_option("ttl")
-                else record["ttl"]
-            ),
+            "record_ttl": ttl if ttl else record["ttl"],
         }
 
         if content:

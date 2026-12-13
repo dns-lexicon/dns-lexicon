@@ -60,7 +60,7 @@ class Provider(BaseProvider):
         pass
 
     def create_record(self, rtype, name, content):
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
 
         records = list(
             filter(
@@ -160,7 +160,9 @@ class Provider(BaseProvider):
         else:
             record = self._get_record(identifier)
 
-        data = {"ttl": record["ttl"]}
+        # Change the TTL only if the user specified it. If not, keep the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        data = {"ttl": int(ttl) if ttl else record["ttl"]}
         if name:
             data["source"] = self._relative_name(name)
         if content:

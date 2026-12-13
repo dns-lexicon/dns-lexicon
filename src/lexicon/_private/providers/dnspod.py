@@ -48,8 +48,8 @@ class Provider(BaseProvider):
             "record_line": "\u9ed8\u8ba4",
             "value": content,
         }
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["ttl"] = self._get_lexicon_ttl()
 
         payload = self._post("/Record.Create", record)
 
@@ -100,8 +100,8 @@ class Provider(BaseProvider):
             "record_line": "\u9ed8\u8ba4",
             "value": content,
         }
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
         LOGGER.debug("data: %s", data)
         payload = self._post("/Record.Modify", data)
         LOGGER.debug("payload: %s", payload)

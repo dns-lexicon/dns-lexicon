@@ -81,8 +81,8 @@ class Provider(BaseProvider):
         if priority:
             data["prio"] = priority
 
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         response = self._post(f"/dns/create/{self.domain}", data)
 
@@ -137,8 +137,8 @@ class Provider(BaseProvider):
         data = {"name": self._relative_name(name), "type": rtype, "content": content}
 
         # if set to 0, then this will automatically get set to 300
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         priority = self._get_lexicon_option("priority")
         # Porkbun expects the record priority in a dedicated "prio" field. For MX and

@@ -188,9 +188,7 @@ class Provider(BaseProvider):
                     "rtype": rtype,
                     "rdata": content,
                     "ttl": (
-                        self._get_lexicon_option("ttl")
-                        if self._get_lexicon_option("ttl")
-                        else None
+                        self._get_lexicon_ttl() if self._get_lexicon_ttl() else None
                     ),
                 }
             ]
@@ -260,9 +258,7 @@ class Provider(BaseProvider):
 
         identifier = records[0]["id"]
         domain = self._full_name(records[0]["name"])
-        ttl = (
-            self._get_lexicon_option("ttl") if self._get_lexicon_option("ttl") else None
-        )
+        ttl = self._get_lexicon_ttl() if self._get_lexicon_ttl() else None
 
         patchset = {
             "items": [

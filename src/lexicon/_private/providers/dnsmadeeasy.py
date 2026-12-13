@@ -86,7 +86,7 @@ class Provider(BaseProvider):
             "type": rtype,
             "name": self._relative_name(name),
             "value": content,
-            "ttl": self._get_lexicon_option("ttl"),
+            "ttl": self._get_lexicon_ttl(),
         }
         payload = {}
         try:
@@ -135,7 +135,7 @@ class Provider(BaseProvider):
 
     # Create or update a record.
     def update_record(self, identifier, rtype=None, name=None, content=None):
-        data = {"id": identifier, "ttl": self._get_lexicon_option("ttl")}
+        data = {"id": identifier, "ttl": self._get_lexicon_ttl()}
 
         if name:
             data["name"] = self._relative_name(name)

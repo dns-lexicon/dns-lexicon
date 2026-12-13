@@ -188,7 +188,7 @@ class Provider(BaseProvider):
             rtype,
             name,
             content,
-            self._get_lexicon_option("ttl"),
+            self._get_lexicon_ttl(),
             self._get_lexicon_option("priority"),
         )
 
@@ -246,7 +246,7 @@ class Provider(BaseProvider):
             rtype,
             None,
             content,
-            self._get_lexicon_option("ttl"),
+            self._get_lexicon_ttl(),
             self._get_lexicon_option("priority"),
         )
 
@@ -262,9 +262,9 @@ class Provider(BaseProvider):
         """Updates existing record and changes its sub-domain name"""
         new_type = rtype if rtype else old_record["type"]
 
-        new_ttl = self._get_lexicon_option("ttl")
-        if new_ttl is None and "ttl" in old_record:
-            new_ttl = old_record["ttl"]
+        new_ttl = self._get_lexicon_ttl(use_default=False)
+        if new_ttl is None:
+            new_ttl = old_record.get("ttl", self.DEFAULT_TTL)
 
         new_priority = self._get_lexicon_option("priority")
         if new_priority is None and "priority" in old_record:

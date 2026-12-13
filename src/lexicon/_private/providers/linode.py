@@ -112,15 +112,18 @@ class Provider(BaseProvider):
         if name:
             name = self._relative_name(name).lower()
 
+        data = {
+            "name": name.lower() if name else None,
+            "type": rtype if rtype else None,
+            "target": content if content else None,
+        }
+        # Send the TTL only if the user specified it. If not, the API keeps the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            data["ttl_sec"] = ttl
+
         url = f"domains/{self.domain_id}/records/{identifier}"
-        self._put(
-            url,
-            data={
-                "name": name.lower() if name else None,
-                "type": rtype if rtype else None,
-                "target": content if content else None,
-            },
-        )
+        self._put(url, data=data)
 
         return True
 

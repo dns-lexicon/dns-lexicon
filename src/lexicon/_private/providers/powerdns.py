@@ -194,7 +194,7 @@ class Provider(BaseProvider):
             "name": rname,
             "type": rtype,
             "records": [],
-            "ttl": self._get_lexicon_option("ttl") or 600,
+            "ttl": self._get_lexicon_ttl() or 600,
             "changetype": "REPLACE",
         }
 

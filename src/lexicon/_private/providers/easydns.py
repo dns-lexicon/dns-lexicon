@@ -56,7 +56,7 @@ class Provider(BaseProvider):
             "type": rtype,
             "domain": self.domain_id,
             "host": self._relative_name(name),
-            "ttl": self._get_lexicon_option("ttl"),
+            "ttl": self._get_lexicon_ttl(),
             "prio": priority,
             "rdata": content,
         }
@@ -104,7 +104,7 @@ class Provider(BaseProvider):
 
     # Create or update a record.
     def update_record(self, identifier, rtype=None, name=None, content=None):
-        data = {"ttl": self._get_lexicon_option("ttl")}
+        data = {"ttl": self._get_lexicon_ttl()}
         if rtype:
             data["type"] = rtype
         if name:

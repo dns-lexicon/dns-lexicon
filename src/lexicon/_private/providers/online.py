@@ -115,7 +115,7 @@ class Provider(BaseProvider):
                 "type": rtype,
                 "data": _to_data(rtype, content),
                 "priority": self._get_lexicon_option("priority") or "",
-                "ttl": self._get_lexicon_option("ttl") or "",
+                "ttl": self._get_lexicon_ttl() or "",
             }
 
             self._post(
@@ -179,8 +179,10 @@ class Provider(BaseProvider):
             record["name"] = self._fqdn_name(name)
         if content:
             record["data"] = _to_data(rtype, content)
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        # Keep the current TTL of the record if the user did not specify a TTL
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            record["ttl"] = ttl
         # it is weird that 'aux' becomes 'priority' in online's api
         if self._get_lexicon_option("priority"):
             record["priority"] = self._get_lexicon_option("priority")

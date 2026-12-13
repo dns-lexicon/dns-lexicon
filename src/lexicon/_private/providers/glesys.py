@@ -100,7 +100,8 @@ class Provider(BaseProvider):
         if content:
             request_data["data"] = content
 
-        self._addttl(request_data)
+        # Glesys keeps the current TTL if the request does not contain a TTL
+        self._addttl(request_data, use_default=False)
         self._post("/domain/updaterecord", data=request_data)
         return True
 
@@ -152,9 +153,10 @@ class Provider(BaseProvider):
         return response.json()
 
     # Adds TTL parameter if passed as argument to lexicon.
-    def _addttl(self, request_data):
-        if self._get_lexicon_option("ttl"):
-            request_data["ttl"] = self._get_lexicon_option("ttl")
+    def _addttl(self, request_data, use_default=True):
+        ttl = self._get_lexicon_ttl(use_default=use_default)
+        if ttl:
+            request_data["ttl"] = ttl
 
     # From Glesys record structure: [u'domainname', u'recordid', u'type', u'host', u'ttl', u'data']
     def _glesysrecord2lexiconrecord(self, glesys_record):

@@ -47,8 +47,8 @@ class Provider(BaseProvider):
     def create_record(self, rtype, name, content):
         record = self._to_r1c_record(rtype, name, content)
 
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["ttl"] = self._get_lexicon_ttl()
 
         created = True
 
@@ -133,8 +133,8 @@ class Provider(BaseProvider):
 
         record = self._to_r1c_record(rtype, name, content)
 
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["ttl"] = self._get_lexicon_ttl()
 
         try:
             self._put(f"/domains/{self.domain_id}/dns-records/{identifier}", record)

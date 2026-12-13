@@ -154,7 +154,7 @@ class Provider(BaseProvider):
 
     def create_record(self, rtype, name, content):
         domain = self.domain
-        ttl = self._get_lexicon_option("ttl")
+        ttl = self._get_lexicon_ttl()
 
         records = self.list_records(rtype, name, content)
         for record in records:
@@ -248,6 +248,10 @@ class Provider(BaseProvider):
             data["subDomain"] = self._relative_name(name)
         if content:
             data["target"] = content
+        # Send the TTL only if the user specified it. If not, the API keeps the current TTL.
+        ttl = self._get_lexicon_ttl(use_default=False)
+        if ttl:
+            data["ttl"] = ttl
 
         self._put(f"/domain/zone/{domain}/record/{identifier}", data)
         self._post(f"/domain/zone/{domain}/refresh")

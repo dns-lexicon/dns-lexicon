@@ -49,8 +49,8 @@ class Provider(BaseProvider):
     def create_record(self, rtype, name, content):
         record = self._to_dynu_record(rtype, name, content)
 
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["ttl"] = self._get_lexicon_ttl()
 
         created = False
         try:
@@ -127,6 +127,10 @@ class Provider(BaseProvider):
             add_rec = self._to_dynu_record(
                 rec["type"], self._relative_name(rec["name"]), content
             )
+            # Send the TTL only if the user specified it.
+            ttl = self._get_lexicon_ttl(use_default=False)
+            if ttl:
+                add_rec["ttl"] = ttl
             payload = self._post(f"/dns/{self.domain_id}/record/{ident}", add_rec)
             update = self._from_dynu_record(payload)
             LOGGER.debug("update_record: %s", update)

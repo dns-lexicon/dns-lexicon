@@ -2,6 +2,7 @@ import datetime
 import hashlib
 import json
 from argparse import ArgumentParser
+from typing import Any
 
 import requests
 
@@ -81,14 +82,14 @@ class Provider(BaseProvider):
         records = self.list_records(rtype, name, content)
         if len(records) == 1:
             return True
-        data = {
+        data: dict[str, Any] = {
             "type": rtype,
             "name": self._relative_name(name),
             "rdata": content,
             "domain": self.domain_id,
         }
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         payload = self._post(data=self._create_payload("dns-row-add", data))
         code = payload["response"]["code"]
@@ -156,8 +157,8 @@ class Provider(BaseProvider):
             }
             if name:
                 data["name"] = self._full_name(name)
-            if self._get_lexicon_option("ttl"):
-                data["ttl"] = self._get_lexicon_option("ttl")
+            if self._get_lexicon_ttl():
+                data["ttl"] = self._get_lexicon_ttl()
             payloads.append(
                 self._post(data=self._create_payload("dns-row-update", data))
             )

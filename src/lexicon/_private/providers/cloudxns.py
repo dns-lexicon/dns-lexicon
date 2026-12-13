@@ -57,8 +57,8 @@ class Provider(BaseProvider):
             "type": rtype,
             "line_id": 1,
         }
-        if self._get_lexicon_option("ttl"):
-            record["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            record["ttl"] = self._get_lexicon_ttl()
 
         try:
             self._post("/record", record)
@@ -125,8 +125,8 @@ class Provider(BaseProvider):
             "value": content,
             "type": rtype,
         }
-        if self._get_lexicon_option("ttl"):
-            data["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            data["ttl"] = self._get_lexicon_ttl()
 
         self._put("/record/" + identifier, data)
 

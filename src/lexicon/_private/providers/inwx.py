@@ -124,8 +124,8 @@ class Provider(BaseProvider):
             "name": self._full_name(name),
             "content": re.sub("\\\\;", ";", str(content)),
         }
-        if self._get_lexicon_option("ttl"):
-            opts["ttl"] = self._get_lexicon_option("ttl")
+        if self._get_lexicon_ttl():
+            opts["ttl"] = self._get_lexicon_ttl()
         if opts["type"] in ["MX", "SRV"]:
             vals = shlex.split(opts["content"])
             if len(vals) < 2:
@@ -213,6 +213,10 @@ class Provider(BaseProvider):
                 opts["name"] = self._full_name(name)
             if content is not None:
                 opts["content"] = re.sub("\\\\;", ";", str(content))
+            # Send the TTL only if the user specified it. If not, the API keeps the current TTL.
+            ttl = self._get_lexicon_ttl(use_default=False)
+            if ttl:
+                opts["ttl"] = ttl
             if opts["type"] in ["MX", "SRV"]:
                 vals = shlex.split(opts["content"])
                 if len(vals) < 2:

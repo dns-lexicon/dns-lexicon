@@ -311,7 +311,7 @@ class Provider(BaseProvider):
             {
                 "name": self._fqdn_name(name),
                 "type": rtype,
-                "ttl": self._get_lexicon_option("ttl"),
+                "ttl": self._get_lexicon_ttl(),
                 "rrdatas": rrdatas,
             }
         ]

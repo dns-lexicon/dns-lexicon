@@ -77,7 +77,7 @@ class Provider(BaseProvider):
     def create_record(self, rtype, name, content):
         record = {
             "name": self._relative_name(name),
-            "ttl": self._get_lexicon_option("ttl"),
+            "ttl": self._get_lexicon_ttl(),
             "roundRobin": [{"disableFlag": False, "value": content}],
         }
         payload = {}
@@ -165,7 +165,7 @@ class Provider(BaseProvider):
 
         data = {
             "id": identifier,
-            "ttl": self._get_lexicon_option("ttl"),
+            "ttl": self._get_lexicon_ttl(),
             "name": self._relative_name(name),
         }
 
