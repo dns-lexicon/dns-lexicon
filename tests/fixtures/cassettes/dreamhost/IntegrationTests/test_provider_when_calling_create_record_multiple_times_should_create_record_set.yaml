@@ -1,71 +1,226 @@
 interactions:
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-list_records&format=json
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
-    body: {string: !!python/unicode '{"result":"success","data":[{"type":"A","record":"lexicon-example.com"}]}'}
+    body:
+      string: '{"data":[]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:55:34 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      Content-Length:
+      - '11'
+      Content-Type:
+      - application/json; charset=utf-8
+      Correlation-ID:
+      - 00000000-0000-0000-0000-00000000006a
+      Date:
+      - Sun, 13 Dec 2026 21:53:42 GMT
+      Server:
+      - nginx
+    status:
+      code: 200
+      message: OK
 - request:
-    body: !!python/unicode '{}'
+    body: null
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
     method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-add_record&format=json&record=_acme-challenge.createrecordset.lexicon-example.com&value=challengetoken1&type=TXT
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=_acme-challenge.createrecordset
   response:
-    body: {string: !!python/unicode '{"result":"success","data":"record_added"}'}
+    body:
+      string: '{"data":[]}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:55:39 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      Content-Length:
+      - '11'
+      Content-Type:
+      - application/json; charset=utf-8
+      Correlation-ID:
+      - 00000000-0000-0000-0000-00000000006b
+      Date:
+      - Sun, 13 Dec 2026 21:53:42 GMT
+      Server:
+      - nginx
+    status:
+      code: 200
+      message: OK
 - request:
-    body: !!python/unicode '{}'
+    body: '{"records": [{"name": "_acme-challenge.createrecordset", "type": "TXT",
+      "fields": {"content": "challengetoken1"}}]}'
     headers:
-      Accept: [application/json]
-      Accept-Encoding: ['gzip, deflate']
-      Connection: [keep-alive]
-      Content-Length: ['2']
-      Content-Type: [application/json]
-      User-Agent: [python-requests/2.18.4]
-    method: GET
-    uri: https://api.dreamhost.com/?cmd=dns-add_record&format=json&record=_acme-challenge.createrecordset.lexicon-example.com&value=challengetoken2&type=TXT
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '115'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
   response:
-    body: {string: !!python/unicode '{"result":"success","data":"record_added"}'}
+    body:
+      string: '{"taskId":"900026","status":"scheduled","createdAt":"2026-12-13T10:00:00.000Z","completedAt":null}'
     headers:
-      access-control-allow-origin: ['*']
-      connection: [keep-alive]
-      content-type: [application/json;charset=UTF-8]
-      date: ['Tue, 20 Mar 2018 11:55:43 GMT']
-      server: [nginx]
-      strict-transport-security: [max-age=31536000]
-      transfer-encoding: [chunked]
-      x-powered-by: [Tiger Blood]
-    status: {code: 200, message: OK}
+      Content-Length:
+      - '98'
+      Content-Type:
+      - application/json; charset=utf-8
+      Correlation-ID:
+      - 00000000-0000-0000-0000-00000000006c
+      Date:
+      - Sun, 13 Dec 2026 21:53:42 GMT
+      Location:
+      - /v1/tasks/900026
+      Server:
+      - nginx
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/tasks/900026
+  response:
+    body:
+      string: '{"taskId":"900026","status":"success","createdAt":"2026-12-13T10:00:00.000Z","completedAt":"2026-12-13T10:00:02.000Z"}'
+    headers:
+      Content-Length:
+      - '118'
+      Content-Type:
+      - application/json; charset=utf-8
+      Correlation-ID:
+      - 00000000-0000-0000-0000-00000000006d
+      Date:
+      - Sun, 13 Dec 2026 21:53:42 GMT
+      Server:
+      - nginx
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com?type=TXT&name=_acme-challenge.createrecordset
+  response:
+    body:
+      string: '{"data":[{"name":"_acme-challenge.createrecordset","domain":"_acme-challenge.createrecordset.lexicon-example.com","type":"TXT","value":"challengetoken1","fields":{"content":"challengetoken1"},"isProtected":false,"managedBy":null}]}'
+    headers:
+      Content-Length:
+      - '231'
+      Content-Type:
+      - application/json; charset=utf-8
+      Correlation-ID:
+      - 00000000-0000-0000-0000-00000000006e
+      Date:
+      - Sun, 13 Dec 2026 21:53:42 GMT
+      Server:
+      - nginx
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"records": [{"name": "_acme-challenge.createrecordset", "type": "TXT",
+      "fields": {"content": "challengetoken2"}}]}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '115'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.dreamhost.com/v1/dns/lexicon-example.com
+  response:
+    body:
+      string: '{"taskId":"900027","status":"scheduled","createdAt":"2026-12-13T10:00:00.000Z","completedAt":null}'
+    headers:
+      Content-Length:
+      - '98'
+      Content-Type:
+      - application/json; charset=utf-8
+      Correlation-ID:
+      - 00000000-0000-0000-0000-00000000006f
+      Date:
+      - Sun, 13 Dec 2026 21:53:42 GMT
+      Location:
+      - /v1/tasks/900027
+      Server:
+      - nginx
+    status:
+      code: 202
+      message: Accepted
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.dreamhost.com/v1/tasks/900027
+  response:
+    body:
+      string: '{"taskId":"900027","status":"success","createdAt":"2026-12-13T10:00:00.000Z","completedAt":"2026-12-13T10:00:02.000Z"}'
+    headers:
+      Content-Length:
+      - '118'
+      Content-Type:
+      - application/json; charset=utf-8
+      Correlation-ID:
+      - 00000000-0000-0000-0000-000000000070
+      Date:
+      - Sun, 13 Dec 2026 21:53:42 GMT
+      Server:
+      - nginx
+    status:
+      code: 200
+      message: OK
 version: 1

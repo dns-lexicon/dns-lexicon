@@ -1,10 +1,11 @@
-"""Module provider for Dreamhost"""
+"""Module provider for Dreamhost, based on the DreamHost v1 REST API"""
 
 import base64
 import json
 import logging
 import time
 from argparse import ArgumentParser
+from typing import Any, ClassVar
 
 import requests
 
@@ -13,33 +14,32 @@ from lexicon.interfaces import Provider as BaseProvider
 
 LOGGER = logging.getLogger(__name__)
 
-_DATA_NON_EXIST_ERROR_LIST = [
-    "no_record",
-    "no_type",
-    "no_value",
-    "no_such_record",
-    "no_such_type",
-    "no_such_value",
-    "no_such_zone",
-]
-
-_DATA_ALREADY_EXIST_ERROR_LIST = [
-    "record_already_exists_not_editable",
-    "record_already_exists_remove_first",
-    "CNAME_already_on_record",
-]
+# Maximum number of status requests for one asynchronous task.
+_TASK_MAX_POLLS = 60
 
 
-class NonExistError(Exception):
-    """NonExistError"""
+class _DreamhostApiError(LexiconError):
+    """The DreamHost API returned an error response."""
 
-
-class AlreadyExistError(Exception):
-    """AlreadyExistError"""
+    def __init__(self, status: int, code: str, message: str):
+        super().__init__(f"Dreamhost API error {status} ({code}): {message}")
+        self.status = status
+        self.code = code
 
 
 class Provider(BaseProvider):
     """Provider class for Dreamhost"""
+
+    # MX records are not writable with the v1 API.
+    VALID_TYPES: ClassVar[list[str] | None] = [
+        "A",
+        "AAAA",
+        "CNAME",
+        "NS",
+        "TXT",
+        "SRV",
+        "CAA",
+    ]
 
     @staticmethod
     def get_ns_domains() -> list[str]:
@@ -47,213 +47,263 @@ class Provider(BaseProvider):
 
     @staticmethod
     def configure_parser(parser: ArgumentParser) -> None:
-        parser.add_argument("--auth-token", help="specify api key for authentication")
+        parser.add_argument(
+            "--auth-token",
+            help="specify the API key (DreamHost v1 API, "
+            "with the dns:read and dns:write permissions)",
+        )
 
     def __init__(self, config):
         super().__init__(config)
         self.domain_id = None
-        self.api_endpoint = "https://api.dreamhost.com/"
+        self.api_endpoint = "https://api.dreamhost.com/v1"
 
-    # Dreamhost provides no identifier for a record.
-    # Furthermore, Dreamhost requires type, record, value to delete a record.
-    # The record defined in lexicon is {type, name, content, id}
-    # We use base64(json({'type', 'name', 'content'}))
-    # as the identifier of Dreamhost record.
+    # The DreamHost API gives no identifier for a record. The API identifies
+    # a record with its relative name, its type and its canonical value.
+    # The identifier is base64(json({"type", "name", "content"})) of these values.
     @staticmethod
-    def _identifier(dreamhost_record):
+    def _identifier(api_record: dict[str, Any]) -> str:
         id_struct = {
-            "type": dreamhost_record["type"],
-            "name": dreamhost_record["record"],
-            "content": dreamhost_record["value"],
+            "type": api_record["type"],
+            "name": api_record["name"],
+            "content": api_record["value"],
         }
         return base64.urlsafe_b64encode(json.dumps(id_struct).encode("utf-8")).decode(
             "utf-8"
         )
 
-    # The information in identifier follows the record in lexicon.
-    # Provider._record_to_dreamhost_record transfers to dreamhost-based record.
+    # Return the API criteria ({"name", "type", "value"}) of the identifier.
     @staticmethod
-    def _id_to_dreamhost_record(identifier):
-        record = json.loads(
+    def _id_to_criteria(identifier: str) -> dict[str, str]:
+        id_struct = json.loads(
             base64.urlsafe_b64decode(identifier.encode("utf-8")).decode("utf-8")
         )
-        dreamhost_record = Provider._record_to_dreamhost_record(record)
-        return dreamhost_record
-
-    # The information in identifier follows the record in lexicon.
-    # 'id' is added in the record.
-    @staticmethod
-    def _id_to_record(identifier):
-        record = json.loads(
-            base64.urlsafe_b64decode(identifier.encode("utf-8")).decode("utf-8")
-        )
-        record["id"] = identifier
-
-        return record
-
-    # Transferring lexicon-based record to Dreamhost-based record.
-    @staticmethod
-    def _record_to_dreamhost_record(record):
-        dreamhost_record = {
-            "type": record["type"],
-            "record": record["name"],
-            "value": record["content"],
+        return {
+            "name": id_struct["name"],
+            "type": id_struct["type"],
+            "value": id_struct["content"],
         }
-        return dreamhost_record
 
     def authenticate(self):
-        self.domain_id = None
-        payload = self._get("dns-list_records")
-        data = payload.get("data", None)
-        if data is None:
-            raise AuthenticationError("Domain not found")
-
-        for record in data:
-            if record.get("record", "") == self.domain and record.get("type", "") in [
-                "A",
-                "AAAA",
-                "CNAME",
-                "MX",
-                "NS",
-                "SOA",
-                "TXT",
-                "SRV",
-            ]:
-                self.domain_id = self.domain
-                break
-        if self.domain_id is None:
-            raise AuthenticationError("Domain not found")
+        try:
+            self._get(f"/dns/{self.domain}")
+        except _DreamhostApiError as error:
+            if error.status == 404:
+                raise AuthenticationError(f"Domain {self.domain} not found") from error
+            raise
+        self.domain_id = self.domain
 
     def cleanup(self) -> None:
         pass
 
     def create_record(self, rtype, name, content):
-        name = self._full_name(name)
+        if self.list_records(rtype, name, content):
+            LOGGER.debug("create_record: the record exists already")
+            return True
 
+        record = self._record_input(rtype, name, content)
         try:
-            self._get(
-                "dns-add_record",
-                query_params={"record": name, "type": rtype, "value": content},
-            )
-        except AlreadyExistError:
-            pass
+            task = self._post(f"/dns/{self.domain}", data={"records": [record]})
+        except _DreamhostApiError as error:
+            if error.code == "dns_record_already_exists":
+                return True
+            raise
+        self._wait_task(task)
 
         return True
 
-    # List all records. Return an empty list if no records found
-    # type, name and content are used to filter records.
-    # If possible filter during the query, otherwise filter after response is received.
+    # List all records. Return an empty list if no records are found.
+    # The API filters on type and name, the content filter is local.
     def list_records(self, rtype=None, name=None, content=None):
-        payload = self._get("dns-list_records")
+        query_params = {}
+        if rtype:
+            query_params["type"] = rtype
+        if name:
+            query_params["name"] = self._api_name(name)
 
-        resource_list = payload.get("data", None)
-        if not isinstance(resource_list, list):
+        payload = self._get(f"/dns/{self.domain}", query_params=query_params)
+        api_records = payload.get("data", None)
+        if not isinstance(api_records, list):
             raise LexiconError(f"unable to get records: {payload}")
 
-        resource_list = [
-            resource for resource in resource_list if resource["zone"] == self.domain
-        ]
-        if rtype:
-            resource_list = [
-                resource for resource in resource_list if resource["type"] == rtype
-            ]
-        if name:
-            name = self._full_name(name)
-            resource_list = [
-                resource for resource in resource_list if resource["record"] == name
-            ]
         if content:
-            resource_list = [
-                resource for resource in resource_list if resource["value"] == content
+            api_records = [
+                api_record
+                for api_record in api_records
+                if api_record["value"] == content
             ]
 
-        processed_records = []
-        for dreamhost_record in resource_list:
-            processed_records.append(
-                {
-                    "id": Provider._identifier(dreamhost_record),
-                    "type": dreamhost_record["type"],
-                    "name": dreamhost_record["record"],
-                    "content": dreamhost_record["value"],
-                }
-            )
+        records = [
+            {
+                "id": self._identifier(api_record),
+                "type": api_record["type"],
+                "name": api_record["domain"],
+                "content": api_record["value"],
+            }
+            for api_record in api_records
+        ]
+        LOGGER.debug("list_records: %s", records)
 
-        return processed_records
+        return records
 
-    # Create or update a record.
-    def update_record(self, identifier, rtype=None, name=None, content=None):
+    def update_record(self, identifier=None, rtype=None, name=None, content=None):
         if identifier:
-            try:
-                self.delete_record(identifier)
-            except NonExistError:
-                pass
-
-        return self.create_record(rtype=rtype, name=name, content=content)
-
-    # Delete existing records.
-    # If record does not exist, do nothing.
-    def delete_record(self, identifier=None, rtype=None, name=None, content=None):
-        to_deletes = []
-        if identifier:
-            record = Provider._id_to_record(identifier)
-            to_deletes.append(record)
+            current = self._id_to_criteria(identifier)
         else:
-            records = self.list_records(rtype=rtype, name=name, content=content)
-            to_deletes = records
+            records = self.list_records(rtype, name)
+            if len(records) != 1:
+                raise LexiconError(
+                    f"Cannot update: {len(records)} records match the filter, "
+                    "1 record is necessary"
+                )
+            current = self._id_to_criteria(records[0]["id"])
 
-        # for-loop to delete deletes.
-        err = None
-        for each in to_deletes:
-            try:
-                dreamhost_record = Provider._record_to_dreamhost_record(each)
-                self._get("dns-remove_record", query_params=dreamhost_record)
+        rtype = rtype or current["type"]
+        if not name:
+            name = (
+                self.domain
+                if current["name"] == "@"
+                else self._full_name(current["name"])
+            )
+        content = content or current["value"]
 
-            except Exception as exception:  # noqa: BLE001
-                err = exception
+        if rtype != current["type"]:
+            # The API cannot change the type of a record.
+            self._delete_criteria(current)
+            return self.create_record(rtype, name, content)
 
-            # Sleeping for a bit to avoid triggering ddos protecting in case of looped requests
-            wait_time = int(self._get_provider_option("retry_wait_time") or 1000)
-            time.sleep(wait_time / 1000)
+        task = self._put(
+            f"/dns/{self.domain}",
+            data={
+                "currentRecord": current,
+                "newRecord": self._record_input(rtype, name, content),
+            },
+        )
+        self._wait_task(task)
 
-        if err is not None:
-            raise err
+        return True
+
+    # Delete existing records. If a record does not exist, do nothing.
+    def delete_record(self, identifier=None, rtype=None, name=None, content=None):
+        if identifier:
+            to_delete = [self._id_to_criteria(identifier)]
+        else:
+            records = self.list_records(rtype, name, content)
+            to_delete = [self._id_to_criteria(record["id"]) for record in records]
+
+        for criteria in to_delete:
+            self._delete_criteria(criteria)
 
         return True
 
     # Helpers
-    def _request(self, action="GET", url="", data=None, query_params=None):
-        if data is None:
-            data = {}
+    def _delete_criteria(self, criteria: dict[str, str]) -> None:
+        try:
+            task = self._request(
+                "DELETE", f"/dns/{self.domain}", data={"record": criteria}
+            )
+        except _DreamhostApiError as error:
+            if error.code == "dns_record_not_found":
+                LOGGER.debug("delete_record: the record does not exist")
+                return
+            raise
+        self._wait_task(task)
 
-        if query_params is None:
-            query_params = {}
+    # Return the record name relative to the zone. "@" is the zone apex.
+    def _api_name(self, name: str) -> str:
+        return self._relative_name(name) or "@"
 
-        default_headers = {
-            "Accept": "application/json",
-            "Content-Type": "application/json",
+    def _record_input(self, rtype: str, name: str, content: str) -> dict[str, Any]:
+        api_name = self._api_name(name)
+        return {
+            "name": api_name,
+            "type": rtype,
+            "fields": self._fields(rtype, api_name, content),
         }
 
-        query_params["key"] = self._get_provider_option("auth_token")
-        query_params["format"] = "json"
-        if "cmd" not in query_params:
-            query_params["cmd"] = url
+    # Make the type-specific "fields" object of a record.
+    @staticmethod
+    def _fields(rtype: str, api_name: str, content: str) -> dict[str, Any]:
+        if rtype in ("A", "AAAA"):
+            return {"ip": content}
+        if rtype in ("CNAME", "NS", "TXT"):
+            return {"content": content}
+        if rtype == "SRV":
+            parts = content.split()
+            labels = api_name.split(".")
+            if (
+                len(parts) != 4
+                or len(labels) < 2
+                or not labels[0].startswith("_")
+                or not labels[1].startswith("_")
+            ):
+                raise LexiconError(
+                    "SRV record must have a name _service._protocol[.sub] "
+                    "and a content 'priority weight port target'"
+                )
+            fields = {
+                "priority": int(parts[0]),
+                "weight": int(parts[1]),
+                "port": int(parts[2]),
+                "content": parts[3],
+                "symbolicName": labels[0][1:],
+                "protocol": labels[1][1:],
+            }
+            if len(labels) > 2:
+                fields["sub"] = ".".join(labels[2:])
+            return fields
+        if rtype == "CAA":
+            parts = content.split(None, 2)
+            if len(parts) != 3:
+                raise LexiconError("CAA record must have a content 'flag tag value'")
+            return {
+                "flag": int(parts[0]),
+                "tag": parts[1],
+                "value": parts[2].strip('"'),
+            }
+        raise LexiconError(f"{rtype} records are not supported by dreamhost")
 
+    # Wait until an asynchronous task is complete.
+    def _wait_task(self, task: dict[str, Any]) -> None:
+        wait_time = int(self._get_provider_option("retry_wait_time") or 1000)
+        for _ in range(_TASK_MAX_POLLS):
+            status = task.get("status")
+            if status == "success":
+                return
+            if status != "scheduled":
+                raise LexiconError(f"Dreamhost task failed: {task}")
+            time.sleep(wait_time / 1000)
+            task = self._get(f"/tasks/{task['taskId']}")
+        raise LexiconError(f"Dreamhost task did not complete in time: {task}")
+
+    def _request(self, action="GET", url="/", data=None, query_params=None):
         response = requests.request(
             action,
-            self.api_endpoint,
+            self.api_endpoint + url,
             params=query_params,
-            data=json.dumps(data),
-            headers=default_headers,
+            json=data,
+            headers={
+                "Accept": "application/json",
+                "Authorization": f"Bearer {self._get_provider_option('auth_token')}",
+            },
         )
 
-        # if the request fails for any reason, throw an error.
-        response.raise_for_status()
-        result = response.json()
-        if result.get("result", "") != "success":
-            err_msg = result.get("data", "")
-            if err_msg in _DATA_NON_EXIST_ERROR_LIST:
-                raise NonExistError(f"Dreamhost non-exist error: {result}")
-            if err_msg in _DATA_ALREADY_EXIST_ERROR_LIST:
-                raise AlreadyExistError(f"Dreamhost already-exist error: {result}")
-            raise LexiconError(f"Dreamhost api error: {result}")
-        return result
+        if response.status_code in (401, 403):
+            raise AuthenticationError(
+                f"Dreamhost authentication error {response.status_code}: "
+                f"{response.text}"
+            )
+        if not response.ok:
+            try:
+                error = response.json()
+            except ValueError:
+                error = {}
+            raise _DreamhostApiError(
+                response.status_code,
+                error.get("code", ""),
+                error.get("message", response.text),
+            )
+
+        if not response.content:
+            return None
+        return response.json()
