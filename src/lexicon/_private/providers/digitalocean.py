@@ -76,7 +76,7 @@ class Provider(BaseProvider):
             for record in payload["domain_records"]:
                 processed_record = {
                     "type": record["type"],
-                    "name": f"{record['name']}.{self.domain_id}",
+                    "name": self._full_name(record["name"]),
                     "ttl": record["ttl"],
                     "content": record["data"],
                     "id": record["id"],
@@ -138,6 +138,13 @@ class Provider(BaseProvider):
         return True
 
     # Helpers
+
+    # DigitalOcean names the apex of the zone "@".
+    def _full_name(self, record_name):
+        return super()._full_name(record_name).removeprefix("@.")
+
+    def _relative_name(self, record_name):
+        return super()._relative_name(record_name) or "@"
 
     def _request(self, action="GET", url="/", data=None, query_params=None):
         if data is None:
